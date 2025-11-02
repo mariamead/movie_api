@@ -1,0 +1,22 @@
+name: TypeScript Lint
+on:
+    pull_request:
+        branches:
+            - main
+jobs:
+    lint:
+        runs-on: ubuntu-latest
+        steps:
+            # Step 1: Checkout the code
+            - name: Checkout code
+              uses: actions/checkout@v3
+
+            # Step 2: Setup Node.js
+            - name: Setup Node.js
+              uses: actions/setup-node@v3
+              with:
+                  node-version: "20.x"
+
+            # Step 3: Install ESLint for development
+            - name: Install ESLint for development
+              run: npm install --save-dev eslint @eslint/js @types/eslint__js typescript typescript-eslint
