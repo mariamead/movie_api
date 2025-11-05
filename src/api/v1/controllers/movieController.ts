@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { HTTP_STATUS } from "../../../constants/constants";
+import { HTTP_STATUS } from "../../../constants/httpConstants";
 import * as movieService from "../services/moviesService";
 import { Movie } from "../models/movieModel";
 import { errorResponse, successResponse } from "../models/responseModel";
