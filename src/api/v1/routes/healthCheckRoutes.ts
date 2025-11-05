@@ -3,7 +3,6 @@ import { HealthCheckResponse } from "../models/healthCheckModel";
 
 const router: Router = express.Router();
 
-
 /**
  * Health check endpoint that returns server status information
  * @returns JSON response with server health metrics
