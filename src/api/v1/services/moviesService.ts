@@ -41,7 +41,7 @@ export const getAllMovies = async (): Promise<Movie[]> => {
  * @returns - The movie by id found
  * @throws - Error when movie by given ID not found
  */
-export const getMovieByID = async (id: string): Promise<Movie> => {
+export const getMovieById = async (id: string): Promise<Movie> => {
     const doc: DocumentSnapshot | null = await getDocumentById(COLLECTION, id);
 
     if(!doc) {
@@ -91,7 +91,7 @@ export const updateMovie = async (
     id: string,
     movieData: Pick<Movie, "title" | "description" | "genre">
 ): Promise<Movie> => {
-    const movie: Movie = await getMovieByID(id);
+    const movie: Movie = await getMovieById(id);
     if (!movie) {
         throw new Error(`Movie with ID ${id} not found`);   
     }
@@ -114,7 +114,7 @@ export const updateMovie = async (
  * @throws - Error if movie with given ID is not found
  */
 export const deleteMovie = async (id: string): Promise<void> => {
-    const movie: Movie = await getMovieByID(id);
+    const movie: Movie = await getMovieById(id);
     if(!movie) {
         throw new Error (`Movie with ID ${id} not found`);
     }
