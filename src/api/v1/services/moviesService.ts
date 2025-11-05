@@ -3,7 +3,7 @@ import {
     DocumentData,
     DocumentSnapshot,
 } from "firebase-admin/firestore";
-import { Movie } from "../models/movie";
+import { Movie } from "../models/movieModel";
 import {
     createDocument,
     getDocuments,
@@ -25,7 +25,7 @@ export const getAllMovies = async (): Promise<Movie[]> => {
             const data: DocumentData = doc.data();
             return {
                 id: doc.id,
-                ...data.
+                ...data
             } as Movie;
         });
 
