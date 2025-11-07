@@ -28,7 +28,7 @@ export const getAllMovies = async (
 
 
 /**
- * Manages requests and resposes to retrieve movie by ID
+ * Manages requests and responses to retrieve movie by ID
  * @param req - The express request
  * @param res - The express response
  * @param Next - The express middleware chaining function

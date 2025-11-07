@@ -36,7 +36,7 @@ export const getAllMovies = async (): Promise<Movie[]> => {
 };
 
 /**
- * Retrievs a single movie by ID from the database
+ * Retrieves a single movie by ID from the database
  * @param id - The ID of the movie to retrieve
  * @returns - The movie by id found
  * @throws - Error when movie by given ID not found

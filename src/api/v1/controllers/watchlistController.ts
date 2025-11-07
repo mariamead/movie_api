@@ -1,8 +1,8 @@
 import { Request, Response, NextFunction } from "express";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 import * as watchlistService from "../services/watchlistService";
-import { Watchlist, WatchStatus } from "../models/watchlistModel";
-import { successResponse,errorResponse } from "../models/responseModel";
+import { Watchlist } from "../models/watchlistModel";
+import { successResponse, errorResponse } from "../models/responseModel";
 
 
 
@@ -33,7 +33,7 @@ export const getAllWatchlistItems = async (
  * Manages requests and responses to retrieve watchlists by user ID
  * @param req -The express request
  * @param res - The express response
- * @param next - The express misddleware chainging fuction
+ * @param next - The express middleware chaining function
  */
 export const getAllWatchlistByUserId = async (
     req: Request,
@@ -41,16 +41,16 @@ export const getAllWatchlistByUserId = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { userId } = req.params;
+        const { username } = req.params;
 
-        if(!userId) {
+        if(!username) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
                 errorResponse("Missing user ID")
             );
 
         } else {
             const watchlists: Watchlist[] = await watchlistService
-                .getAllWatchlistByUserId(userId);
+                .getAllWatchlistByUserId(username);
 
             res.status(HTTP_STATUS.OK).json(
                 successResponse(
@@ -69,7 +69,7 @@ export const getAllWatchlistByUserId = async (
  * Manages requests and responses to retrieve a watchlist by ID
  * @param req - The express request
  * @param res - The express response
- * @param next - The express middlewarechaining function
+ * @param next - The express middleware chaining function
  */
 export const getWatchlistById = async (
     req: Request,
@@ -110,15 +110,17 @@ export const createWatchlist = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { userId, title, status, rating } = req.body;
+        //const userId: string = req.user.uid; to connect it to uid of firebase?(this would connect uid==userId of firebase check which one)
+        const { username, title, status, rating } = req.body;
 
-        if(!userId || !title || !status) {
+        if(!username || !title || !status) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
                 errorResponse("Missing required Watchlist fields")
             );
         } else {
+            // have userProfile connect with uid example const userProfile = await getUserProfileByUid(uid);?(decide which way to use)
             const newWatchlist: Watchlist = await watchlistService.createWatchlist({
-                    userId,
+                    username,
                     title,
                     status,
                     rating
@@ -174,7 +176,7 @@ export const updateWatchlist = async (
  * Manages requests and responses to delete a watchlist
  * @param req - The express response
  * @param res - The express request
- * @param next - the express chainging middleware function
+ * @param next - the express chaining middleware function
  */
 export const deleteWatchlist = async (
     req: Request,

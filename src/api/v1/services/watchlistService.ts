@@ -34,13 +34,13 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
 /**
  * Retrieves all watchlists by a user ID from database
  * @param userId - The user ID attached to the watchlist
- * @returns - All watchlists that are attched to the user ID
+ * @returns - All watchlists that are attached to the user ID
  */
 export const getAllWatchlistByUserId = async (userId: string): Promise<Watchlist[]> => {
     const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
     const watchlists: Watchlist[] = snapshot.docs
         .map((doc) => doc.data() as Watchlist)
-        .filter((watchlist) => watchlist.userId === userId);
+        .filter((watchlist) => watchlist.username === username);
     if(!watchlists || watchlists.length ===0) {
         throw new Error (`Watchlists with User ID ${userId} was not found`)
     }
@@ -81,7 +81,7 @@ export const getWatchlistById = async (id: string): Promise<Watchlist> => {
  * @returns The created watchlist item with generated ID
  */
 export const createWatchlist = async (watchlistData: {
-        userId: string;
+        username: string;
         title: string;
         status?: WatchStatus;
         rating?: number;

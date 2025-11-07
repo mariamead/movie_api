@@ -13,7 +13,7 @@ export enum WatchStatus {
  */
 export interface Watchlist {
     id: string,
-    userId: string,
+    username: string,
     title: string,
     status?: WatchStatus,
     rating?: number,
