@@ -50,7 +50,7 @@ export const getAllWatchlistByUserId = async (
 
         } else {
             const watchlists: Watchlist[] = await watchlistService
-                .getAllWatchlistByUserId(username);
+                .getAllWatchlistByUsername(username);
 
             res.status(HTTP_STATUS.OK).json(
                 successResponse(
