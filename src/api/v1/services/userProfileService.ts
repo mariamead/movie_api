@@ -3,7 +3,7 @@ import {
     DocumentData,
     DocumentSnapshot,
 } from "firebase-admin/firestore";
-import { UserProfile } from "../models/userProfile";
+import { UserProfile } from "../models/userProfileModel";
 import {
     createDocument,
     getDocuments,

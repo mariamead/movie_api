@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 import * as userProfileService from "../services/userProfileService";
-import { UserProfile } from "../models/userProfile";
+import { UserProfile } from "../models/userProfileModel";
 import { successResponse, errorResponse } from "../models/responseModel";
 
 
