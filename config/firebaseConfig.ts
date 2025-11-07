@@ -42,10 +42,10 @@ const getFirebaseConfig = (): AppOptions => {
 };
 
 /**
- * Iniutializes Firebase Admin SDK if not already initialized
+ * Initializes Firebase Admin SDK if not already initialized
  *
- * This fuynction implements the singleton pattern to ensure only
- * onbe Firebase app instance is created
+ * This function implements the singleton pattern to ensure only
+ * on Firebase app instance is created
  *
  * @returns {App} Firebase Admin app instance
  */

@@ -19,7 +19,7 @@ app.use(express.json());
 app.use(healthCheckRouter); 
 app.use("/api/v1/movies", movieRoutes);
 app.use("/api/v1/watchlists", watchlistRoutes);
-app.use("api/v1/userprofiles", userProfileRoutes);
+app.use("/api/v1/userProfiles", userProfileRoutes);
 
 
 export default app;
