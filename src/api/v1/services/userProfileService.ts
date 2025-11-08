@@ -47,12 +47,12 @@ export const getAllUserProfiles = async (): Promise<UserProfile[]> => {
 export const getUserProfileById = async (id: string): Promise<UserProfile> => {
     
     const doc: DocumentSnapshot | null = await getDocumentById(COLLECTION, id);
-    if(!doc) {
+    if (!doc) {
         throw new Error(`UserProfile with ${id} not found`);
     }
 
-        const data: DocumentData | undefined = doc.data();
-    if(!data) {
+    const data: DocumentData | undefined = doc.data();
+    if (!data) {
         throw new Error(`UserProfile with ID: ${id} not found`);
     }
 
