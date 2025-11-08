@@ -8,6 +8,7 @@ import healthCheckRouter from "../src/api/v1/routes/healthCheckRoutes";
 import movieRoutes from "../src/api/v1/routes/movieRoutes";
 import watchlistRoutes from "../src/api/v1/routes/watchlistRoutes";
 import userProfileRoutes from "../src/api/v1/routes/userProfileRoutes";
+import ratingsRoutes from "../src/api/v1/routes/ratingsRoutes";
 
 // initial express
 const app: Express = express();
@@ -20,6 +21,7 @@ app.use(healthCheckRouter);
 app.use("/api/v1/movies", movieRoutes);
 app.use("/api/v1/watchlists", watchlistRoutes);
 app.use("/api/v1/userProfiles", userProfileRoutes);
+app.use("/api/v1/ratings", ratingsRoutes);
 
 
 export default app;

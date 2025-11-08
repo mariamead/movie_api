@@ -90,6 +90,40 @@ export const createRating = async (
 
 
 /**
+ * Manages requests and responses to update a rating.
+ * @param req -The express request
+ * @param res -The express response
+ * @param next -The express middleware chaining function.
+ */
+export const updateRating = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { id } = req.params;
+        const { rating, comment } = req.body;
+
+        if(!id) {
+            res.status(HTTP_STATUS.BAD_REQUEST).json(
+                errorResponse("Rating ID is required")
+            );
+        } else {
+            const updatedRating: Rating = await ratingsService.createRating({
+                rating,
+                comment,
+            });
+            res.status(HTTP_STATUS.CREATED).json(
+                successResponse(updatedRating, "Rating updated successfully")
+            );
+        }
+    } catch (error: unknown) {
+        next(error);
+    }
+}
+
+
+/**
  * Manages requests and responses to delete a rating.
  * @param req -The express request
  * @param res -The express response
