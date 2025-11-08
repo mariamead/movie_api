@@ -17,20 +17,26 @@ router.get(
 router.get(
     "/:id",
     validateRequest(ratingSchemas.getRatingById),
+    ratingsController.getRatingById,
 );
 
 router.post(
     "/",
     validateRequest(ratingSchemas.create),
+    ratingsController.createRating,
 );
 
 router.put(
     "/:id",
     validateRequest(ratingSchemas.update),
+    ratingsController.updateRating,
 );
 
 
 router.delete(
     "/:id",
     validateRequest(ratingSchemas.delete),
+    ratingsController.deleteRating
 );
+
+export default router;
