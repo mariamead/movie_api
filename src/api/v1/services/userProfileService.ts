@@ -77,7 +77,6 @@ export const createUserProfile = async (userProfileData: {
     username: string,
     name: string,
     email: string,
-    //password: string, needs to be hashed.
 }): Promise<UserProfile> => {
     
     const dateNow = new Date();
