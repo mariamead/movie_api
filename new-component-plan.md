@@ -107,7 +107,7 @@ const storage = getStorage(app);
 if the limit is exceeded the response will become HTTP 429 TOO MANY REQUESTS.
 - https://www.npmjs.com/package/express-rate-limit
 
-``bash
+```bash
 npm install express-rate-limit
 ```
 
@@ -125,4 +125,4 @@ const limiter = rateLimit({
 
 // Apply the rate limiting middleware to all requests.
 app.use(limiter)
-``
+```
