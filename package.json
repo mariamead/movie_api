@@ -26,6 +26,7 @@
   },
   "homepage": "https://github.com/MariaMead/movie_api#readme",
   "devDependencies": {
+    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.5",
     "@types/jest": "^30.0.0",
     "@types/morgan": "^1.9.10",
