@@ -9,6 +9,10 @@ export interface RequestSchema {
     query?: ObjectSchema;
 }
 
+/**
+ * List of validation options to chose in validate request function
+ * options is a parameter for stripping request payloads. 
+ */
 interface ValidationOptions {
     stripBody?: boolean;
     stripQuery?: boolean;
@@ -22,7 +26,7 @@ interface ValidationOptions {
  * @param schemas - Object containing separate schemas for body, params, 
  * and query
  * @param options - Validation options for stripping request payloads
- * @returns Expres middleware function that performs the validation
+ * @returns Express middleware function that performs the validation
  */
 export const validateRequest = (
     schemas: RequestSchema,
