@@ -46,8 +46,12 @@ string in the format projects/{project_id}/messages/{message_id}.
 requesting the FCM registration token for each device.
 - Send tokens to Firestore, have the tokens stored in a designation Firestore collection or real-time database, linked to the
 user who owns the device.
-- Implement logic to receive abd display the notifications sent by the cloud function. Need to setup Firebase messaging
+- Implement logic to receive and display the notifications sent by the cloud function. Need to setup Firebase messaging
 in your client app and handle the onMessage or other events.
+- I would like to implement this component to my application since I would want to notify users of new content that has been added to 
+example the movie endpoint this way the user is notified an can check out if the new content is of interest. You would also add other 
+event triggers depending on other endpoints added like if a movies were removed and they were attached to your watchlist. Messages to a user 
+are easy ways to notify them to changes and other information they may need to know.
 
 - code example in JavaScript to receive the onMessage event, your app must define the Firebase messaging service worker in 
 firebase-messaging-sw.js. Alternatively, you can provide an existing service worker to the SDK through getToken(): Promise<string>.
@@ -99,6 +103,13 @@ const app = initializeApp(firebaseConfig);
 const storage = getStorage(app);
 ```
 
+- This one would be nice to implement if I had access to this service. Since it is a paid service it would be used if your 
+application was public and has users subscribe to your service, this way you only pay for the storage you use like with AWS.
+This is similar to the S3 bucket we learn in our Cloud infrastructure class in which you can upload images or video files for 
+storage. I would then integrate this with the Firestore collections and have my movie collections connected to the correct corresponding
+movie file. I just wanted to research how this could be implemented even if I cannot chose this option at this time.
+
+
 ### Express-rate-limit for Basic Rate Limiting: 
 -Adds rate limiting to endpoints to control API usage
 - is an express middleware that limits repeated requests from the same IP within a time period.
@@ -126,3 +137,8 @@ const limiter = rateLimit({
 // Apply the rate limiting middleware to all requests.
 app.use(limiter)
 ```
+
+- This is a good option to ensure your endpoints are not spammed and to protect them to brute force. This can be
+implemented within the ratings endpoints so that people are not spamming this endpoint, or spamming the userProfile endpoint.
+Firestore does have its own rate limiter as well but it is also important to protect your API as well. It is good idea to protect
+the high traffic endpoints from being spammed.
