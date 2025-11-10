@@ -6,14 +6,62 @@ import { movieSchema } from "../validations/movieValidation";
 const router: Router = express.Router();
 
 /**
- * GET /api/v1/movies
- * Route to get all movies 
+ * @openapi
+ * /api/v1/movies:
+ *   get:
+ *     summary: Get all movies
+ *     tags:
+ *       - Movies
+ *     responses:
+ *       200:
+ *         description: List of movies successfully retrieved
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Movie'
+ *                 message:
+ *                   type: string
  */
 router.get("/", movieController.getAllMovies);
 
 /**
- * GET /api/v1/movies:id
- * Route to get a single movie by ID
+ * @openapi
+ * /api/v1/movies/{id}:
+ *   get:
+ *     summary: Get a single movie by ID
+ *     tags:
+ *       - Movies
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Movie ID
+ *     responses:
+ *       200:
+ *         description: Movie retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing movie ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: Movie not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.get(
     "/:id",
@@ -21,9 +69,48 @@ router.get(
     movieController.getMovieById
 );
 
+
 /**
- * POST /api/v1/movies
- * Routes to create a new movie
+ * @openapi
+ * /api/v1/movies:
+ *   post:
+ *     summary: Create a new movie
+ *     tags:
+ *       - Movies
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - title
+ *               - description
+ *               - genre
+ *             properties:
+ *               title:
+ *                 type: string
+ *               description:
+ *                 type: string
+ *               genre:
+ *                 type: string
+ *             example:
+ *               title: "Inception"
+ *               description: "A mind-bending thriller about dreams."
+ *               genre: "Sci-Fi"
+ *     responses:
+ *       201:
+ *         description: Movie created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing required movie fields
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.post(
     "/",
@@ -32,8 +119,55 @@ router.post(
 );
 
 /**
- * PUT /api/v1/movies/:id
- * Route to update a movie by its ID
+ * @openapi
+ * /api/v1/movies/{id}:
+ *   put:
+ *     summary: Update a movie by ID
+ *     tags:
+ *       - Movies
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Movie ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               title:
+ *                 type: string
+ *               description:
+ *                 type: string
+ *               genre:
+ *                 type: string
+ *             example:
+ *               title: "Updated Title"
+ *               description: "Updated Description"
+ *               genre: "Action"
+ *     responses:
+ *       200:
+ *         description: Movie updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing required fields or movie ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: Movie not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.put(
     "/:id",
@@ -42,8 +176,38 @@ router.put(
 );
 
 /**
- * DELETE /api/v1/movies/:id
- * Route to delete a movie by its ID
+ * @openapi
+ * /api/v1/movies/{id}:
+ *   delete:
+ *     summary: Delete a movie by ID
+ *     tags:
+ *       - Movies
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Movie ID
+ *     responses:
+ *       200:
+ *         description: Movie deleted successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing movie ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: Movie not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.delete(
     "/:id",

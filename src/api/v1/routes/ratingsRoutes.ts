@@ -8,8 +8,27 @@ import { ratingSchemas } from "../validations/ratingValidation";
 const router: Router = express.Router();
 
 /**
- * GET /api/v1/ratings
- * Route to get all ratings
+ * @swagger
+ * /api/v1/ratings:
+ *   get:
+ *     summary: Retrieve all ratings
+ *     tags: [Ratings]
+ *     responses:
+ *       200:
+ *         description: List of ratings
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 message:
+ *                   type: string
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/Rating'
  */
 router.get(
     "/",
@@ -17,8 +36,27 @@ router.get(
 );
 
 /**
- * GET /api/v1/ratings/:id
- * Route to get a rating by its ID
+ * @swagger
+ * /api/v1/ratings/{id}:
+ *   get:
+ *     summary: Retrieve a rating by ID
+ *     tags: [Ratings]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Unique ID of the rating
+ *     responses:
+ *       200:
+ *         description: Rating retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Rating'
+ *       400:
+ *         description: Invalid or missing rating ID
  */
 router.get(
     "/:id",
@@ -27,8 +65,36 @@ router.get(
 );
 
 /**
- * POST /api/v1/ratings
- * Route to create a new rating
+ * @swagger
+ * /api/v1/ratings:
+ *   post:
+ *     summary: Create a new rating
+ *     tags: [Ratings]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - rating
+ *             properties:
+ *               rating:
+ *                 type: number
+ *                 description: Rating value (1-5 with 0.5 increments)
+ *                 enum: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
+ *               comment:
+ *                 type: string
+ *                 description: Optional comment (5-600 characters)
+ *     responses:
+ *       201:
+ *         description: Rating created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Rating'
+ *       400:
+ *         description: Validation error
  */
 router.post(
     "/",
@@ -37,8 +103,43 @@ router.post(
 );
 
 /**
- * PUT /api/v1/ratings/:id
- * Route to update a rating by its ID
+ * @swagger
+ * /api/v1/ratings/{id}:
+ *   put:
+ *     summary: Update a rating by ID
+ *     tags: [Ratings]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Rating ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - rating
+ *             properties:
+ *               rating:
+ *                 type: number
+ *                 description: Rating value (1-5 with 0.5 increments)
+ *                 enum: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
+ *               comment:
+ *                 type: string
+ *                 description: Optional comment (5-600 characters)
+ *     responses:
+ *       200:
+ *         description: Rating updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Rating'
+ *       400:
+ *         description: Validation error or missing ID
  */
 router.put(
     "/:id",
@@ -47,8 +148,23 @@ router.put(
 );
 
 /**
- * DELETE /api/v1/ratings/:id
- * Route to delete a rating by its ID
+ * @swagger
+ * /api/v1/ratings/{id}:
+ *   delete:
+ *     summary: Delete a rating by ID
+ *     tags: [Ratings]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: Rating ID
+ *     responses:
+ *       200:
+ *         description: Rating deleted successfully
+ *       400:
+ *         description: Missing or invalid rating ID
  */
 router.delete(
     "/:id",
