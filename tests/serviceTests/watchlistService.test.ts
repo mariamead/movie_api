@@ -184,14 +184,7 @@ describe("Movies Service", () => {
     it('should handle Get Watchlist by ID errors', async () => {
       // Arrange
         const mockWatchlistId = "";
-        const mockWatchlist: Watchlist = {
-            id: "Test ID",
-            username: "Test username",
-            title: "Test Movie",
-            status: WatchStatus.Watching,
-            rating: 3,
-            createdAt: new Date()
-        };
+      
         const mockError = new Error(`Watchlist with ID ${mockWatchlistId} not found`);
 
       
