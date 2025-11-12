@@ -6,6 +6,14 @@ export const ratingSchemas: Record<string, RequestSchema> = {
 
     create: {
         body: Joi.object({
+            movieId: Joi.string().required().messages({
+                "any.required": "Movie ID is required",
+                "string.empty": "Movie ID cannot be empty",
+            }),
+            username: Joi.string().required().messages({
+                "any.required": "Username is required",
+                "string.empty": "Username cannot be empty",
+            }),
             rating: Joi.number()
                 .positive()
                 .precision(1)
