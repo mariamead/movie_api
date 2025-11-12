@@ -59,8 +59,6 @@ export const getUserProfileById = async (id: string): Promise<UserProfile> => {
     const  userProfile: UserProfile = {
         id: doc.id,
         ...data,
-        createdAt: data.createdAt.toDate(),
-        updatedAt: data.updatedAt.toDate(),
     } as UserProfile;
 
     return structuredClone(userProfile);

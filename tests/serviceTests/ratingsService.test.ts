@@ -22,7 +22,7 @@ describe("Movies Service", () => {
             username: "Test username",
             rating: 3,
             comment: "Test comment",
-            createdAt: expect.any(Date),
+            createdAt: new Date(),
         };
 
         (firestoreRepository.getDocumentById as jest.Mock).mockResolvedValue({
@@ -51,10 +51,12 @@ describe("Movies Service", () => {
     it("should create a Rating successfully", async () => {
         // Arrange
         const mockRatingData: {
+            movieId: string;
+            username: string;
             rating: number;
             comment?: string;
-            movieId: string;
         } = {
+            movieId: "Test movie ID",
             username: "Test username",
             rating: 3,
             comment: "Test comment",
@@ -94,7 +96,7 @@ describe("Movies Service", () => {
             username: "Test username",
             rating: 3,
             comment: "Test comment",
-            createdAt: expect.any(Date),
+            createdAt: new Date(),
         };
 
         const mockUpdateData: Pick<Rating, "rating" | "comment"> = {
@@ -168,7 +170,7 @@ describe("Movies Service", () => {
             comment: "Test comment",
             createdAt: expect.any(Date),
         };
-      const mockError = new Error(`Movie with ID ${mockDocumentId} not found`);
+      const mockError = new Error(`Rating with ID ${mockDocumentId} not found`);
 
       jest.spyOn(ratingsService, "getRatingById").mockResolvedValue(mockRating);
       jest.spyOn(ratingsService, "deleteRating").mockRejectedValue(mockError);
@@ -182,14 +184,14 @@ describe("Movies Service", () => {
       // Arrange
         const mockDocumentId = "";
     
-        const mockError = new Error(`Movie with ID ${mockDocumentId} not found`);
+        const mockError = new Error(`Rating with ID ${mockDocumentId} not found`);
 
       
         jest.spyOn(ratingsService, "getRatingById").mockRejectedValue(mockError);
 
       // Act & Assert
         await expect(ratingsService.getRatingById(mockDocumentId))
-            .rejects.toThrow(`Movie with ID ${mockDocumentId} not found`);
+            .rejects.toThrow(`Rating with ID ${mockDocumentId} not found`);
     });
 
 });
