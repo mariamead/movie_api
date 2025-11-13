@@ -42,7 +42,7 @@ export const getUserProfileById = async (
         const { id } = req.params;
         if(!id) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
-                errorResponse("Missing user profile ID.")
+                errorResponse("Missing user profile ID")
             );
         } else {
             const userProfile: UserProfile = await userProfileService.getUserProfileById(id);
@@ -110,7 +110,7 @@ export const updateUserProfile = async (
         } else if (!req.body.name || !req.body.email) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
                 errorResponse("Missing field (name or email) must be"+
-                    "provided to update user profile"
+                    " provided to update user profile"
                 )
             );
         } else {
