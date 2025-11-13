@@ -69,13 +69,15 @@ export const createRating = async (
     next: NextFunction
 ): Promise<void> => {
     try {
-        const { rating, comment } = req.body;
-        if(! rating || !comment) {
+        const { movieId, username, rating, comment } = req.body;
+        if(!movieId || !username || ! rating || !comment) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
-                errorResponse("Missing fields rating and/or comment")
+                errorResponse("Missing fields (movieId, username, rating and or comment")
             );
         } else {
             const newRating: Rating = await ratingsService.createRating({
+                movieId,
+                username,
                 rating,
                 comment,
             });
@@ -108,19 +110,23 @@ export const updateRating = async (
             res.status(HTTP_STATUS.BAD_REQUEST).json(
                 errorResponse("Rating ID is required")
             );
+        } else if (!rating || ! comment) {
+            res.status(HTTP_STATUS.BAD_REQUEST).json(
+                errorResponse("Fields required rating an or comment")
+            );
         } else {
-            const updatedRating: Rating = await ratingsService.createRating({
+            const updatedRating: Rating = await ratingsService.updateRating(id, {
                 rating,
                 comment,
             });
-            res.status(HTTP_STATUS.CREATED).json(
+            res.status(HTTP_STATUS.OK).json(
                 successResponse(updatedRating, "Rating updated successfully")
             );
         }
     } catch (error: unknown) {
         next(error);
     }
-}
+};
 
 
 /**
