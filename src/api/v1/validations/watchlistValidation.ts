@@ -9,8 +9,8 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
     create: {
         body: Joi.object({
             username: Joi.string().required().messages({
-                "any.required": "User ID is required",
-                "string.empty": "User ID cannot be empty",
+                "any.required": "Username is required",
+                "string.empty": "Username cannot be empty",
             }),
             title: Joi.string().required().messages({
                 "any.required": "Title is required",
