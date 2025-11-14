@@ -30,7 +30,7 @@ export const userProfileSchemas: Record<string, RequestSchema> = {
                     "any.required": "email is required",
                     "string.empty": "email cannot be empty",
             }),
-            //password: Joi.string().patturn(new RegExp('^[a-zA-Z0-9]{3,30}$')),
+            
         }),
     },
 
