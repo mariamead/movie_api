@@ -193,7 +193,7 @@ describe("Watchlist Controller", () => {
                     message: "Missing field (status or rating) must be provided to update.",
                 code: undefined,
                 }),
-                timestamp: new Date().toISOString(),
+                timestamp: expect.any(String),
             }));
         });
 
