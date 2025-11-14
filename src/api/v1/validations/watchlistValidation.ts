@@ -8,9 +8,9 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
     // POST Create new Watchlist
     create: {
         body: Joi.object({
-            userId: Joi.string().required().messages({
-                "any.required": "User ID is required",
-                "string.empty": "User ID cannot be empty",
+            username: Joi.string().required().messages({
+                "any.required": "Username is required",
+                "string.empty": "Username cannot be empty",
             }),
             title: Joi.string().required().messages({
                 "any.required": "Title is required",
@@ -19,8 +19,8 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
             status: Joi.string().optional().messages({
                 "string.empty": "Status cannot be empty",
             }),
-            rating: Joi.string().optional().messages({
-                "string.empty": "Rating cannot be empty",
+            rating: Joi.number().min(1).max(5).optional().messages({
+                "number.base": "Rating must be a number between 1 and 5",
             }),
         }),
     },
@@ -58,8 +58,8 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
             status: Joi.string().optional().messages({
                 "string.empty": "Status cannot be empty",
             }),
-            rating: Joi.string().optional().messages({
-                "string.empty": "Rating cannot be empty",
+            rating: Joi.number().min(1).max(5).optional().messages({
+                "number.base": "Rating must be a number between 1 and 5",
             }),
         }),
     },

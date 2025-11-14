@@ -125,7 +125,7 @@ export const createWatchlist = async (
                     status,
                     rating
             });
-            res.status(HTTP_STATUS.OK).json(
+            res.status(HTTP_STATUS.CREATED).json(
                 successResponse(newWatchlist, "Watchlist successfully created")
             );
         }

@@ -32,7 +32,7 @@ router.get(
 router.post(
     "/",
     validateRequest(userProfileSchemas.create),
-    userProfileController.getAllUserProfiles
+    userProfileController.createUserProfile
 );
 
 /**
@@ -42,7 +42,7 @@ router.post(
 router.put(
     "/:id",
     validateRequest(userProfileSchemas.update),
-    userProfileController.getAllUserProfiles
+    userProfileController.updateUserProfile
 );
 
 /**
@@ -52,7 +52,7 @@ router.put(
 router.delete(
     "/:id",
     validateRequest(userProfileSchemas.delete),
-    userProfileController.getAllUserProfiles
+    userProfileController.deleteUserProfile
 );
 
 export default router;

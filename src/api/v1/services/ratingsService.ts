@@ -71,6 +71,8 @@ export const getRatingById = async (id: string): Promise<Rating> => {
  * @returns 
  */
 export const createRating = async (ratingData: {
+    movieId: string;
+    username: string;
     rating: number;
     comment?: string;
 }): Promise<Rating> => {

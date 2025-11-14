@@ -111,7 +111,7 @@ export const updateMovie = async (
         } else if( !title || ! description || !genre ) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
                 errorResponse("Missing field (title, description, genre)"+
-                    "must be provided to update movie")
+                    " must be provided to update movie")
             );
         } else {
             const updatedMovie: Movie = await movieService.updateMovie(id, {
@@ -120,7 +120,7 @@ export const updateMovie = async (
                 genre
             });
             res.status(HTTP_STATUS.OK).json(
-                successResponse(updatedMovie, "Movie updated succesfully")
+                successResponse(updatedMovie, "Movie updated successfully")
             );
         }
     } catch (error: unknown) {
