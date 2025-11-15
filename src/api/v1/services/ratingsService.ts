@@ -28,8 +28,8 @@ export const getAllRatings = async (): Promise<Rating[]> => {
             return {
                 id: doc.id,
                 ...data,
-                createdAt: data.createdAt.toDate(),
-                updatedAt: data.updatedAt.toDate(),
+                createdAt: data.createdAt?.toDate() ?? null,
+                updatedAt: data.updatedAt?.toDate() ?? null,
             } as Rating;
         });
 
