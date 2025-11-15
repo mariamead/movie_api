@@ -17,6 +17,8 @@ jest.mock("../../src/api/v1/controllers/watchlistController", () => ({
 
 
 describe("Watchlist Routes", () => {
+    process.env.FIREBASE_PROJECT_ID = "test-project";
+    process.env.NODE_ENV = "test";
     afterEach(() => {
         jest.clearAllMocks();
     });
