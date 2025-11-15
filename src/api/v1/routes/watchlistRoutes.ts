@@ -7,8 +7,19 @@ import * as watchlistController from "../controllers/watchlistController";
 const router: Router = express.Router();
 
 /**
- * GET /api/v1/watchlists
- * Route to get all watchlists
+ * @openapi
+ * /api/v1/watchlists:
+ *   get:
+ *     summary: Retrieve all watchlists
+ *     tags:
+ *       - Watchlist
+ *     responses:
+ *       200:
+ *         description: Watchlists successfully retrieved
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/WatchlistArrayResponse'
  */
 router.get(
     "/",
@@ -16,8 +27,31 @@ router.get(
 );
 
 /**
- * GET /api/v1/watchlist/:userId
- * Route to get an watchlist array by its User ID
+ * @openapi
+ * /api/v1/watchlists/userProfiles/{username}:
+ *   get:
+ *     summary: Retrieve all watchlists for a specific username
+ *     tags:
+ *       - Watchlist
+ *     parameters:
+ *       - name: username
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *           minLength: 5
+ *           maxLength: 26
+ *     responses:
+ *       200:
+ *         description: Watchlists retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/WatchlistArrayResponse'
+ *       400:
+ *         description: Missing or invalid username
+ *       404:
+ *         description: No watchlists found for the username
  */
 router.get(
     "/userProfiles/:username",
@@ -26,8 +60,29 @@ router.get(
 );
 
 /**
- * GET /api/v1/watchlist/:id
- * Route to get a watchlist by its ID
+ * @openapi
+ * /api/v1/watchlists/{id}:
+ *   get:
+ *     summary: Retrieve a watchlist by its ID
+ *     tags:
+ *       - Watchlist
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Watchlist successfully retrieved
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/WatchlistResponse'
+ *       400:
+ *         description: Missing watchlist ID
+ *       404:
+ *         description: Watchlist not found
  */
 router.get(
     "/:id",
@@ -36,8 +91,27 @@ router.get(
 );
 
 /**
- * POST /api/v1/watchlist
- * Route to create a watchlist
+ * @openapi
+ * /api/v1/watchlists:
+ *   post:
+ *     summary: Create a new watchlist
+ *     tags:
+ *       - Watchlist
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/WatchlistCreateInput'
+ *     responses:
+ *       201:
+ *         description: Watchlist created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/WatchlistResponse'
+ *       400:
+ *         description: Missing or invalid required fields
  */
 router.post(
     "/",
@@ -46,8 +120,35 @@ router.post(
 );
 
 /**
- * PUT /api/v1/watchlist/:id
- * Route to update a watchlist by its ID
+ * @openapi
+ * /api/v1/watchlists/{id}:
+ *   put:
+ *     summary: Update a watchlist by its ID
+ *     tags:
+ *       - Watchlist
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/WatchlistUpdateInput'
+ *     responses:
+ *       200:
+ *         description: Watchlist updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/WatchlistResponse'
+ *       400:
+ *         description: Missing fields for update (status or rating)
+ *       404:
+ *         description: Watchlist not found
  */
 router.put(
     "/:id",
@@ -56,8 +157,29 @@ router.put(
 );
 
 /**
- * DELETE /api/v1/watchlist/:id
- * Route to delete a watchlist by its ID
+ * @openapi
+ * /api/v1/watchlists/{id}:
+ *   delete:
+ *     summary: Delete a watchlist by its ID
+ *     tags:
+ *       - Watchlist
+ *     parameters:
+ *       - name: id
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Watchlist deleted successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing watchlist ID
+ *       404:
+ *         description: Watchlist not found
  */
 router.delete(
     "/:id",

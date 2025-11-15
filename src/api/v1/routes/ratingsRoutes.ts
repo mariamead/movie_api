@@ -8,11 +8,12 @@ import { ratingSchemas } from "../validations/ratingValidation";
 const router: Router = express.Router();
 
 /**
- * @swagger
+ * @openapi
  * /api/v1/ratings:
  *   get:
  *     summary: Retrieve all ratings
- *     tags: [Ratings]
+ *     tags:
+ *       - Ratings
  *     responses:
  *       200:
  *         description: List of ratings
@@ -36,11 +37,12 @@ router.get(
 );
 
 /**
- * @swagger
+ * @openapi
  * /api/v1/ratings/{id}:
  *   get:
  *     summary: Retrieve a rating by ID
- *     tags: [Ratings]
+ *     tags:
+ *       - Ratings
  *     parameters:
  *       - in: path
  *         name: id
@@ -65,11 +67,12 @@ router.get(
 );
 
 /**
- * @swagger
+ * @openapi
  * /api/v1/ratings:
  *   post:
  *     summary: Create a new rating
- *     tags: [Ratings]
+ *     tags:
+ *       - Ratings
  *     requestBody:
  *       required: true
  *       content:
@@ -86,6 +89,9 @@ router.get(
  *               comment:
  *                 type: string
  *                 description: Optional comment (5-600 characters)
+ *             example:
+ *               rating: 4.5
+ *               comment: "Great experience!"
  *     responses:
  *       201:
  *         description: Rating created successfully
@@ -103,11 +109,12 @@ router.post(
 );
 
 /**
- * @swagger
+ * @openapi
  * /api/v1/ratings/{id}:
  *   put:
  *     summary: Update a rating by ID
- *     tags: [Ratings]
+ *     tags:
+ *       - Ratings
  *     parameters:
  *       - in: path
  *         name: id
@@ -131,6 +138,9 @@ router.post(
  *               comment:
  *                 type: string
  *                 description: Optional comment (5-600 characters)
+ *             example:
+ *               rating: 3.5
+ *               comment: "Updated comment"
  *     responses:
  *       200:
  *         description: Rating updated successfully
@@ -148,11 +158,12 @@ router.put(
 );
 
 /**
- * @swagger
+ * @openapi
  * /api/v1/ratings/{id}:
  *   delete:
  *     summary: Delete a rating by ID
- *     tags: [Ratings]
+ *     tags:
+ *       - Ratings
  *     parameters:
  *       - in: path
  *         name: id

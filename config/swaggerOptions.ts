@@ -36,6 +36,11 @@ const swaggerOptions: Options = {
     apis: ["./src/api/v1/routes/*.ts", "./src/api/v1/validations/*.ts"],
 };
 
+
+/**
+ * A function to return the validated Swagger specification
+ * @returns Returns validated Swagger specification in JSON format. 
+ */
 export const generateSwaggerSpec = (): object => {
     return swaggerJsdoc(swaggerOptions);
 };

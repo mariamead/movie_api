@@ -7,8 +7,19 @@ import * as userProfileController from "../controllers/userProfileController";
 const router: Router = express.Router();
 
 /**
- * GET /api/v1/userProfile
- * Route to get all userProfiles
+ * @openapi
+ * /api/v1/userProfile:
+ *   get:
+ *     summary: Get all user profiles
+ *     tags:
+ *       - UserProfile
+ *     responses:
+ *       200:
+ *         description: List of user profiles retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
  */
 router.get(
     "/",
@@ -16,8 +27,38 @@ router.get(
 );
 
 /**
- * GET /api/v1/userProfile/:id
- * Route to get a userProfile by its ID
+ * @openapi
+ * /api/v1/userProfile/{id}:
+ *   get:
+ *     summary: Get a single user profile by ID
+ *     tags:
+ *       - UserProfile
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: User profile ID
+ *     responses:
+ *       200:
+ *         description: User profile retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing user profile ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: User profile not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.get(
     "/:id",
@@ -26,8 +67,46 @@ router.get(
 );
 
 /**
- * POST /api/v1/userProfile/:id
- * Route to create a new userProfile
+ * @openapi
+ * /api/v1/userProfile:
+ *   post:
+ *     summary: Create a new user profile
+ *     tags:
+ *       - UserProfile
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - username
+ *               - name
+ *               - email
+ *             properties:
+ *               username:
+ *                 type: string
+ *               name:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *             example:
+ *               username: johndoe
+ *               name: John Doe
+ *               email: john@example.com
+ *     responses:
+ *       201:
+ *         description: User profile created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing required fields
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.post(
     "/",
@@ -36,8 +115,52 @@ router.post(
 );
 
 /**
- * PUT /api/v1/userProfile/:id
- * Route to update a userProfile by its ID
+ * @openapi
+ * /api/v1/userProfile/{id}:
+ *   put:
+ *     summary: Update a user profile by ID
+ *     tags:
+ *       - UserProfile
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: User profile ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               name:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *             example:
+ *               name: John Smith
+ *               email: johnsmith@example.com
+ *     responses:
+ *       200:
+ *         description: User profile updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing required fields or ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: User profile not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.put(
     "/:id",
@@ -46,8 +169,38 @@ router.put(
 );
 
 /**
- * DELETE /api/v1/userProfile/:id
- * Route to delete a userProfile by its ID
+ * @openapi
+ * /api/v1/userProfile/{id}:
+ *   delete:
+ *     summary: Delete a user profile by ID
+ *     tags:
+ *       - UserProfile
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: User profile ID
+ *     responses:
+ *       200:
+ *         description: User profile deleted successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SuccessResponse'
+ *       400:
+ *         description: Missing user profile ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       404:
+ *         description: User profile not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.delete(
     "/:id",

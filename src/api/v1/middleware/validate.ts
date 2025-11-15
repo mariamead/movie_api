@@ -3,6 +3,9 @@ import { ObjectSchema } from "joi";
 import { MiddlewareFunction } from "../types/express";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
+/**
+ * Interface for Request Schema parts of a request.
+ */
 export interface RequestSchema {
     body?: ObjectSchema;
     params?: ObjectSchema;
