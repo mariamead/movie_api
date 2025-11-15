@@ -42,7 +42,7 @@ export const getAllWatchlistByUsername = async (username: string): Promise<Watch
         .map((doc) => doc.data() as Watchlist)
         .filter((watchlist) => watchlist.username === username);
     if(!watchlists || watchlists.length ===0) {
-        throw new Error (`Watchlists with User ID ${username} was not found`)
+        throw new Error (`Watchlists with Username ${username} was not found`)
     }
         return structuredClone(watchlists)
 };

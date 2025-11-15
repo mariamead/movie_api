@@ -20,9 +20,9 @@ router.get(
  * Route to get an watchlist array by its User ID
  */
 router.get(
-    "/userProfiles/:userId",
-    validateRequest(watchlistSchemas.getAllWatchlistByUserId),
-    watchlistController.getAllWatchlistByUserId
+    "/userProfiles/:username",
+    validateRequest(watchlistSchemas.getAllWatchlistByUsername),
+    watchlistController.getAllWatchlistByUsername
 );
 
 /**
