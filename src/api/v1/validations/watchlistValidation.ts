@@ -8,9 +8,16 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
     // POST Create new Watchlist
     create: {
         body: Joi.object({
-            username: Joi.string().required().messages({
-                "any.required": "Username is required",
-                "string.empty": "Username cannot be empty",
+            username: Joi.string()
+                .alphanum()
+                .min(5)
+                .max(26)
+                .required()
+                .messages({
+                    "any.required": "Username is required",
+                    "string.empty": "Username cannot be empty",
+                    "string.min": "Username should have a minimum length of 5",
+                    "string.max": "Username should have a max length of 26",
             }),
             title: Joi.string().required().messages({
                 "any.required": "Title is required",
@@ -25,12 +32,19 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
         }),
     },
 
-    //GET - get Watchlist by User ID
-    getAllWatchlistByUserId: {
+    //GET - get Watchlist by Username
+    getAllWatchlistByUsername: {
         params: Joi.object({
-            userId: Joi.string().required().messages({
-                "any.required": "User ID is required",
-                "string.empty": "User ID cannot be empty"
+            username: Joi.string()
+                .alphanum()
+                .min(5)
+                .max(26)
+                .required()
+                .messages({
+                    "any.required": "Username is required",
+                    "string.empty": "Username cannot be empty",
+                    "string.min": "Username should have a minimum length of 5",
+                    "string.max": "Username should have a max length of 26",
             }),
         }),
     },

@@ -12,8 +12,8 @@ router.get(
 );
 
 router.get(
-    "/userProfiles/:userId",
-    validateRequest(watchlistSchemas.getAllWatchlistByUserId),
+    "/userProfiles/:username",
+    validateRequest(watchlistSchemas.getAllWatchlistByUsername),
     watchlistController.getAllWatchlistByUsername
 );
 

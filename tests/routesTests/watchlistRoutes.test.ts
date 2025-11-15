@@ -8,7 +8,7 @@ import { WatchStatus } from "../../src/api/v1/models/watchlistModel";
 
 jest.mock("../../src/api/v1/controllers/watchlistController", () => ({
     getAllWatchlistItems: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
-    getAllWatchlistByUserId: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
+    getAllWatchlistByUsername: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
     getWatchlistById: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
     createWatchlist: jest.fn((req, res) => res.status(HTTP_STATUS.CREATED).send()),
     updateWatchlist: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
@@ -28,17 +28,17 @@ describe("Watchlist Routes", () => {
         });
     });
 
-    describe("GET /api/v1/watchlist/userProfiles/:userId", () => {
-        it("should call getAllWatchlistByUserId controller", async () => {
-            await request(app).get("/api/v1/watchlists/userProfiles/testUserId");
+    describe("GET /api/v1/watchlists/userProfiles/:username", () => {
+        it("should call getAllWatchlistByUsername controller", async () => {
+            await request(app).get("/api/v1/watchlists/userProfiles/testUsername");
 
-            expect(watchlistController.getAllWatchlistByUserId).toHaveBeenCalled();
+            expect(watchlistController.getAllWatchlistByUsername).toHaveBeenCalled();
         });
 
     });
 
      //get watchlist by ID
-    describe("GET /api/v1/watchlist/:id", () => {
+    describe("GET /api/v1/watchlists/:id", () => {
         it("should call getWatchlistById controller", async () => {
             await request(app).get("/api/v1/watchlists/testId");
 
@@ -50,7 +50,7 @@ describe("Watchlist Routes", () => {
     describe("POST /api/v1/watchlists/", () => {
         it("should call createWatchlist controller with valid data", async () => {
             const mockWatchlist = {
-                username: "Test username",
+                username: "TestUsername",
                 title: "Test title",
                 status: WatchStatus.Watching,
                 rating: 3,
