@@ -12,9 +12,9 @@ router.get(
 );
 
 router.get(
-    "/userProfiles/:userId",
-    validateRequest(watchlistSchemas.getAllWatchlistByUserId),
-    watchlistController.getAllWatchlistByUserId
+    "/userProfiles/:username",
+    validateRequest(watchlistSchemas.getAllWatchlistByUsername),
+    watchlistController.getAllWatchlistByUsername
 );
 
 router.get(
