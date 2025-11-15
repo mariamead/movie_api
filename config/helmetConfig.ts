@@ -1,14 +1,29 @@
 import { HelmetOptions } from "helmet";
 
+/**
+ * Helmet configuration to secure HTTP headers.
+ * 
+ *  There is a shared base configuration between development and production
+ * Development environment:
+ *  - Base configuration
+ *  - Disables HSTS
+ * 
+ * Production environment:
+ *  - Enables HSTS with:
+ *      - maxAge 1 year in seconds
+ *      - To include sub domains
+ *      - Allow preload
+ *  - Frameguard set to deny to block clickjacking
+ *  - ReferrerPolicy of 'no-referrer'.
+ * 
+ * @returns Helment configuration set to an environment
+ */
 export const getHelmetConfig = (): HelmetOptions => {
     const isDevelopment: boolean = process.env.NODE_ENV === "development";
 
     const baseConfig: HelmetOptions = {
-        // disable for API
         contentSecurityPolicy: false,
         // // always hide the server info
-        // hidePoweredyBy: true,
-        // always prevent MIME sniffing
         noSniff: true,
     };
 
