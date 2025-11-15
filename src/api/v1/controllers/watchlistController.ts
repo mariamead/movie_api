@@ -35,7 +35,7 @@ export const getAllWatchlistItems = async (
  * @param res - The express response
  * @param next - The express middleware chaining function
  */
-export const getAllWatchlistByUserId = async (
+export const getAllWatchlistByUsername = async (
     req: Request,
     res: Response,
     next: NextFunction
