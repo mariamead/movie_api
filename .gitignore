@@ -1,0 +1,8 @@
+node_modules/
+dist/
+
+.vscode/
+.env
+
+
+movie-api-4e34e-firebase-adminsdk-fbsvc-c3631e05b0.json

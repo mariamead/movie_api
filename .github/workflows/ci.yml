@@ -3,10 +3,10 @@ name: Node.js CI
 on:
     # trigger on pushes to main branch
     push:
-        branches: [main]
+        branches: [main, development]
     # trigger on opening of a pull request to a main branch without merge conflicts
     pull_request:
-        branches: [main]
+        branches: [main, development]
 jobs:
     # define build job running on latest Ubuntu version
     build:
