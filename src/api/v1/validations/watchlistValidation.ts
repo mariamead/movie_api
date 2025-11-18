@@ -2,6 +2,129 @@ import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
 
 /**
+ * @openapi
+ * components:
+ *   schemas:
+ *
+ *     WatchStatus:
+ *       type: string
+ *       description: Status of a movie on the watchlist
+ *       enum:
+ *         - watching
+ *         - watched
+ *         - dropped
+ *
+ *
+ *     Watchlist:
+ *       type: object
+ *       description: A movie watchlist item belonging to a specific user
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: Auto-generated Firestore document ID
+ *         username:
+ *           type: string
+ *           description: User who owns this watchlist entry
+ *         title:
+ *           type: string
+ *           description: Title of the movie or content being tracked
+ *         status:
+ *           $ref: '#/components/schemas/WatchStatus'
+ *         rating:
+ *           type: number
+ *           description: Optional user rating (0–10)
+ *           minimum: 0
+ *           maximum: 10
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *           description: Timestamp when the watchlist entry was created
+ *         updatedAt:
+ *           type: string
+ *           format: date-time
+ *           nullable: true
+ *           description: Timestamp when the watchlist entry was last updated
+ *       required:
+ *         - id
+ *         - username
+ *         - title
+ *         - createdAt
+ *
+ *
+ *     WatchlistCreateInput:
+ *       type: object
+ *       description: Fields required when creating a new watchlist entry
+ *       properties:
+ *         username:
+ *           type: string
+ *         title:
+ *           type: string
+ *         status:
+ *           $ref: '#/components/schemas/WatchStatus'
+ *         rating:
+ *           type: number
+ *           minimum: 0
+ *           maximum: 10
+ *       required:
+ *         - username
+ *         - title
+ *       example:
+ *         username: john doe
+ *         title: "Inception"
+ *         status: watching
+ *         rating: 8
+ *
+ *
+ *     WatchlistUpdateInput:
+ *       type: object
+ *       description: Fields available when updating a watchlist entry
+ *       properties:
+ *         status:
+ *           $ref: '#/components/schemas/WatchStatus'
+ *         rating:
+ *           type: number
+ *           minimum: 0
+ *           maximum: 10
+ *       example:
+ *         status: watched
+ *         rating: 9
+ *
+ *
+ *     WatchlistResponse:
+ *       type: object
+ *       description: Wrapper for a single watchlist response
+ *       properties:
+ *         data:
+ *           $ref: '#/components/schemas/Watchlist'
+ *         message:
+ *           type: string
+ *           example: Watchlist retrieved successfully
+ *
+ *
+ *     WatchlistArrayResponse:
+ *       type: object
+ *       description: Wrapper for multiple watchlists
+ *       properties:
+ *         data:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Watchlist'
+ *         message:
+ *           type: string
+ *           example: Watchlists retrieved successfully
+ *
+ *
+ *     SuccessResponse:
+ *       type: object
+ *       properties:
+ *         message:
+ *           type: string
+ *           example: Operation successful
+ */
+
+
+
+/**
  * Watchlist schema organized by request type
  */
 export const watchlistSchemas: Record<string, RequestSchema> = {

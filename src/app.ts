@@ -12,6 +12,7 @@ import userProfileRoutes from "../src/api/v1/routes/userProfileRoutes";
 import ratingsRoutes from "../src/api/v1/routes/ratingsRoutes";
 import { getHelmetConfig } from "../config/helmetConfig";
 import { getCorsConfig } from "../config/corsConfig";
+import setupSwagger from "../config/swagger";
 
 // initial express
 const app: Express = express();
@@ -31,5 +32,6 @@ app.use("/api/v1/watchlists", watchlistRoutes);
 app.use("/api/v1/userProfiles", userProfileRoutes);
 app.use("/api/v1/ratings", ratingsRoutes);
 
+setupSwagger(app);
 
 export default app;

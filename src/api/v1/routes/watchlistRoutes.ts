@@ -19,7 +19,7 @@ const router: Router = express.Router();
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/WatchlistArrayResponse'
+ *               $ref: '#/components/schemas/Watchlist'
  */
 router.get(
     "/",
@@ -47,7 +47,7 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/WatchlistArrayResponse'
+ *               $ref: '#/components/schemas/Watchlist'
  *       400:
  *         description: Missing or invalid username
  *       404:
@@ -78,7 +78,7 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/WatchlistResponse'
+ *               $ref: '#/components/schemas/Watchlist'
  *       400:
  *         description: Missing watchlist ID
  *       404:
@@ -95,21 +95,33 @@ router.get(
  * /api/v1/watchlists:
  *   post:
  *     summary: Create a new watchlist
- *     tags:
- *       - Watchlist
+ *     tags: [Watchlist]
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/WatchlistCreateInput'
+ *             type: object
+ *             required:
+ *               - username
+ *               - title
+ *               - status
+ *             properties:
+ *               username:
+ *                 type: string
+ *               title:
+ *                 type: string
+ *               status:
+ *                 type: string
+ *               rating:
+ *                 type: number
  *     responses:
  *       201:
  *         description: Watchlist created successfully
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/WatchlistResponse'
+ *               $ref: '#/components/schemas/Watchlist'
  *       400:
  *         description: Missing or invalid required fields
  */
@@ -124,8 +136,7 @@ router.post(
  * /api/v1/watchlists/{id}:
  *   put:
  *     summary: Update a watchlist by its ID
- *     tags:
- *       - Watchlist
+ *     tags: [Watchlist]
  *     parameters:
  *       - name: id
  *         in: path
@@ -137,14 +148,22 @@ router.post(
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/WatchlistUpdateInput'
+ *             type: object
+ *             required:
+ *               - status
+ *               - rating
+ *             properties:
+ *               status:
+ *                 type: string
+ *               rating:
+ *                 type: number
  *     responses:
  *       200:
  *         description: Watchlist updated successfully
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/WatchlistResponse'
+ *               $ref: '#/components/schemas/Watchlist'
  *       400:
  *         description: Missing fields for update (status or rating)
  *       404:
@@ -161,8 +180,7 @@ router.put(
  * /api/v1/watchlists/{id}:
  *   delete:
  *     summary: Delete a watchlist by its ID
- *     tags:
- *       - Watchlist
+ *     tags: [Watchlist]
  *     parameters:
  *       - name: id
  *         in: path
@@ -175,12 +193,16 @@ router.put(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               $ref: '#/components/schemas/Watchlist'
+ *               
  *       400:
  *         description: Missing watchlist ID
+ *         
  *       404:
  *         description: Watchlist not found
+ *         
  */
+
 router.delete(
     "/:id",
     validateRequest(watchlistSchemas.delete),
