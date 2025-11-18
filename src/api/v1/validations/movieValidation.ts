@@ -2,6 +2,44 @@ import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
 
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Movie:
+ *       type: object
+ *       required:
+ *         - id
+ *         - title
+ *         - description
+ *         - genre
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: Unique ID of the movie
+ *           example: movie123
+ *         title:
+ *           type: string
+ *           description: Title of the movie
+ *           example: The Matrix
+ *         description:
+ *           type: string
+ *           description: Description of the movie
+ *           example: A computer hacker learns about the true nature of his reality.
+ *         genre:
+ *           type: string
+ *           description: Genre of the movie
+ *           example: Sci-Fi
+ *         rating:
+ *           type: number
+ *           description: Average rating of the movie
+ *           example: 4.5
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *           description: When the movie was added
+ *           example: 2025-11-17T15:00:00.000Z
+ */
 
 export const movieSchema: Record<string, RequestSchema> = {
     // POST /api/v1/movies - create new Movie

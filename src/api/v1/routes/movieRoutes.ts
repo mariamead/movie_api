@@ -10,11 +10,10 @@ const router: Router = express.Router();
  * /api/v1/movies:
  *   get:
  *     summary: Get all movies
- *     tags:
- *       - Movies
+ *     tags: [Movies]
  *     responses:
  *       200:
- *         description: List of movies successfully retrieved
+ *         description: List of movies retrieved successfully
  *         content:
  *           application/json:
  *             schema:
@@ -23,9 +22,23 @@ const router: Router = express.Router();
  *                 data:
  *                   type: array
  *                   items:
- *                     $ref: '#/components/schemas/Movie'
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                       title:
+ *                         type: string
+ *                       description:
+ *                         type: string
+ *                       genre:
+ *                         type: string
+ *                       createdAt:
+ *                         type: string
+ *                       updatedAt:
+ *                         type: string
  *                 message:
  *                   type: string
+ *                   example: Movies retrieved successfully
  */
 router.get("/", movieController.getAllMovies);
 
@@ -34,8 +47,7 @@ router.get("/", movieController.getAllMovies);
  * /api/v1/movies/{id}:
  *   get:
  *     summary: Get a single movie by ID
- *     tags:
- *       - Movies
+ *     tags: [Movies]
  *     parameters:
  *       - in: path
  *         name: id
@@ -49,19 +61,32 @@ router.get("/", movieController.getAllMovies);
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     title:
+ *                       type: string
+ *                     description:
+ *                       type: string
+ *                     genre:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                     updatedAt:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: Movie retrieved successfully
  *       400:
  *         description: Missing movie ID
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *         
  *       404:
  *         description: Movie not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ * 
  */
 router.get(
     "/:id",
@@ -75,18 +100,14 @@ router.get(
  * /api/v1/movies:
  *   post:
  *     summary: Create a new movie
- *     tags:
- *       - Movies
+ *     tags: [Movies]
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
  *             type: object
- *             required:
- *               - title
- *               - description
- *               - genre
+ *             required: [title, description, genre]
  *             properties:
  *               title:
  *                 type: string
@@ -104,13 +125,29 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     title:
+ *                       type: string
+ *                     description:
+ *                       type: string
+ *                     genre:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                     updatedAt:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: Movie created successfully
  *       400:
  *         description: Missing required movie fields
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *         
  */
 router.post(
     "/",
@@ -123,8 +160,7 @@ router.post(
  * /api/v1/movies/{id}:
  *   put:
  *     summary: Update a movie by ID
- *     tags:
- *       - Movies
+ *     tags: [Movies]
  *     parameters:
  *       - in: path
  *         name: id
@@ -155,19 +191,32 @@ router.post(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     title:
+ *                       type: string
+ *                     description:
+ *                       type: string
+ *                     genre:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                     updatedAt:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: Movie updated successfully
  *       400:
  *         description: Missing required fields or movie ID
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *         
  *       404:
  *         description: Movie not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *         
  */
 router.put(
     "/:id",
@@ -180,8 +229,7 @@ router.put(
  * /api/v1/movies/{id}:
  *   delete:
  *     summary: Delete a movie by ID
- *     tags:
- *       - Movies
+ *     tags: [Movies]
  *     parameters:
  *       - in: path
  *         name: id
@@ -195,19 +243,20 @@ router.put(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: string
+ *                   nullable: true
+ *                 message:
+ *                   type: string
+ *                   example: Movie deleted successfully
  *       400:
  *         description: Missing movie ID
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *      
  *       404:
  *         description: Movie not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *     
  */
 router.delete(
     "/:id",

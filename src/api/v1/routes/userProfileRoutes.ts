@@ -11,16 +11,33 @@ const router: Router = express.Router();
  * /api/v1/userProfile:
  *   get:
  *     summary: Get all user profiles
- *     tags:
- *       - UserProfile
+ *     tags: [UserProfile]
  *     responses:
  *       200:
  *         description: List of user profiles retrieved successfully
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                       username:
+ *                         type: string
+ *                       name:
+ *                         type: string
+ *                       email:
+ *                         type: string
+ *                 message:
+ *                   type: string
+ *                   example: User profile successfully retrieved
  */
+
 router.get(
     "/",
     userProfileController.getAllUserProfiles
@@ -31,11 +48,10 @@ router.get(
  * /api/v1/userProfile/{id}:
  *   get:
  *     summary: Get a single user profile by ID
- *     tags:
- *       - UserProfile
+ *     tags: [UserProfile]
  *     parameters:
- *       - in: path
- *         name: id
+ *       - name: id
+ *         in: path
  *         required: true
  *         schema:
  *           type: string
@@ -46,19 +62,28 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     username:
+ *                       type: string
+ *                     name:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: User profile successfully retrieved
  *       400:
  *         description: Missing user profile ID
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *        
  *       404:
  *         description: User profile not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *         
  */
 router.get(
     "/:id",
@@ -71,8 +96,7 @@ router.get(
  * /api/v1/userProfile:
  *   post:
  *     summary: Create a new user profile
- *     tags:
- *       - UserProfile
+ *     tags: [UserProfile]
  *     requestBody:
  *       required: true
  *       content:
@@ -100,13 +124,25 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     username:
+ *                       type: string
+ *                     name:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: User profile created successfully
  *       400:
  *         description: Missing required fields
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *       
  */
 router.post(
     "/",
@@ -119,8 +155,7 @@ router.post(
  * /api/v1/userProfile/{id}:
  *   put:
  *     summary: Update a user profile by ID
- *     tags:
- *       - UserProfile
+ *     tags: [UserProfile]
  *     parameters:
  *       - in: path
  *         name: id
@@ -148,19 +183,27 @@ router.post(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     username:
+ *                       type: string
+ *                     name:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: User profile updated successfully
  *       400:
  *         description: Missing required fields or ID
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *   
  *       404:
  *         description: User profile not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.put(
     "/:id",
@@ -173,8 +216,7 @@ router.put(
  * /api/v1/userProfile/{id}:
  *   delete:
  *     summary: Delete a user profile by ID
- *     tags:
- *       - UserProfile
+ *     tags: [UserProfile]
  *     parameters:
  *       - in: path
  *         name: id
@@ -188,19 +230,20 @@ router.put(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/SuccessResponse'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: string
+ *                   nullable: true
+ *                 message:
+ *                   type: string
+ *                   example: User profile deleted successfully
  *       400:
  *         description: Missing user profile ID
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ * 
  *       404:
  *         description: User profile not found
- *         content:
- *           application/json:
- *             schema:
- *               $ref: '#/components/schemas/ErrorResponse'
+ *         
  */
 router.delete(
     "/:id",

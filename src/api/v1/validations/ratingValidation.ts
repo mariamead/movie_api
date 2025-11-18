@@ -2,6 +2,46 @@ import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
 
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     Rating:
+ *       type: object
+ *       required:
+ *         - id
+ *         - movieId
+ *         - username
+ *         - rating
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: Unique ID of the rating
+ *           example: rating123
+ *         movieId:
+ *           type: string
+ *           description: ID of the rated movie
+ *           example: abc123
+ *         username:
+ *           type: string
+ *           description: Username of the reviewer
+ *           example: johndoe
+ *         rating:
+ *           type: number
+ *           format: float
+ *           description: Rating value between 1 and 5
+ *           example: 4.5
+ *         comment:
+ *           type: string
+ *           description: Optional comment
+ *           example: Amazing movie!
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *           description: When the rating was created
+ *           example: 2025-11-17T15:00:00.000Z
+ */
+
 export const ratingSchemas: Record<string, RequestSchema> = {
 
     create: {
