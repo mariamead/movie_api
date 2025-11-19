@@ -1,0 +1,1510 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Demo Application API Documentation",
+    "version": "1.0.0",
+    "description": "This is the API documentation for our in class demo application"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/api/v1",
+      "description": "development"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "Movie": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "description",
+          "genre"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the movie",
+            "example": "movie123"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the movie",
+            "example": "The Matrix"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description of the movie",
+            "example": "A computer hacker learns about the true nature of his reality."
+          },
+          "genre": {
+            "type": "string",
+            "description": "Genre of the movie",
+            "example": "Sci-Fi"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Average rating of the movie",
+            "example": 4.5
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the movie was added",
+            "example": "2025-11-17T15:00:00.000Z"
+          }
+        }
+      },
+      "Rating": {
+        "type": "object",
+        "required": [
+          "id",
+          "movieId",
+          "username",
+          "rating"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the rating",
+            "example": "rating123"
+          },
+          "movieId": {
+            "type": "string",
+            "description": "ID of the rated movie",
+            "example": "abc123"
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the reviewer",
+            "example": "johndoe"
+          },
+          "rating": {
+            "type": "number",
+            "format": "float",
+            "description": "Rating value between 1 and 5",
+            "example": 4.5
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional comment",
+            "example": "Amazing movie!"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the rating was created",
+            "example": "2025-11-17T15:00:00.000Z"
+          }
+        }
+      },
+      "UserProfile": {
+        "type": "object",
+        "required": [
+          "id",
+          "username",
+          "name",
+          "email"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique ID of the user profile",
+            "example": "abc123"
+          },
+          "username": {
+            "type": "string",
+            "description": "Username of the user (5-26 alphanumeric characters)",
+            "example": "johndoe"
+          },
+          "name": {
+            "type": "string",
+            "description": "Full name of the user",
+            "example": "John Doe"
+          },
+          "email": {
+            "type": "string",
+            "format": "email",
+            "description": "User's email address",
+            "example": "john@example.com"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Profile creation timestamp",
+            "example": "2025-11-17T15:00:00.000Z"
+          }
+        }
+      },
+      "WatchStatus": {
+        "type": "string",
+        "description": "Status of a movie on the watchlist",
+        "enum": [
+          "watching",
+          "watched",
+          "dropped"
+        ]
+      },
+      "Watchlist": {
+        "type": "object",
+        "description": "A movie watchlist item belonging to a specific user",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Auto-generated Firestore document ID"
+          },
+          "username": {
+            "type": "string",
+            "description": "User who owns this watchlist entry"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title of the movie or content being tracked"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WatchStatus"
+          },
+          "rating": {
+            "type": "number",
+            "description": "Optional user rating (0–10)",
+            "minimum": 0,
+            "maximum": 10
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the watchlist entry was created"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "Timestamp when the watchlist entry was last updated"
+          }
+        },
+        "required": [
+          "id",
+          "username",
+          "title",
+          "createdAt"
+        ]
+      },
+      "WatchlistCreateInput": {
+        "type": "object",
+        "description": "Fields required when creating a new watchlist entry",
+        "properties": {
+          "username": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WatchStatus"
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "required": [
+          "username",
+          "title"
+        ],
+        "example": {
+          "username": "john doe",
+          "title": "Inception",
+          "status": "watching",
+          "rating": 8
+        }
+      },
+      "WatchlistUpdateInput": {
+        "type": "object",
+        "description": "Fields available when updating a watchlist entry",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/WatchStatus"
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          }
+        },
+        "example": {
+          "status": "watched",
+          "rating": 9
+        }
+      },
+      "WatchlistResponse": {
+        "type": "object",
+        "description": "Wrapper for a single watchlist response",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/Watchlist"
+          },
+          "message": {
+            "type": "string",
+            "example": "Watchlist retrieved successfully"
+          }
+        }
+      },
+      "WatchlistArrayResponse": {
+        "type": "object",
+        "description": "Wrapper for multiple watchlists",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Watchlist"
+            }
+          },
+          "message": {
+            "type": "string",
+            "example": "Watchlists retrieved successfully"
+          }
+        }
+      },
+      "SuccessResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "example": "Operation successful"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/movies": {
+      "get": {
+        "summary": "Get all movies",
+        "tags": [
+          "Movies"
+        ],
+        "responses": {
+          "200": {
+            "description": "List of movies retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "genre": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Movies retrieved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new movie",
+        "tags": [
+          "Movies"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "title",
+                  "description",
+                  "genre"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "genre": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "title": "Inception",
+                  "description": "A mind-bending thriller about dreams.",
+                  "genre": "Sci-Fi"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Movie created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "genre": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Movie created successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required movie fields"
+          }
+        }
+      }
+    },
+    "/api/v1/movies/{id}": {
+      "get": {
+        "summary": "Get a single movie by ID",
+        "tags": [
+          "Movies"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Movie ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Movie retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "genre": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Movie retrieved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing movie ID"
+          },
+          "404": {
+            "description": "Movie not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a movie by ID",
+        "tags": [
+          "Movies"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Movie ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "genre": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "title": "Updated Title",
+                  "description": "Updated Description",
+                  "genre": "Action"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Movie updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "genre": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Movie updated successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required fields or movie ID"
+          },
+          "404": {
+            "description": "Movie not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a movie by ID",
+        "tags": [
+          "Movies"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Movie ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Movie deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Movie deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing movie ID"
+          },
+          "404": {
+            "description": "Movie not found"
+          }
+        }
+      }
+    },
+    "/api/v1/ratings": {
+      "get": {
+        "summary": "Retrieve all ratings",
+        "tags": [
+          "Ratings"
+        ],
+        "responses": {
+          "200": {
+            "description": "List of ratings retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "rating": {
+                            "type": "number"
+                          },
+                          "comment": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Ratings retrieved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new rating",
+        "tags": [
+          "Ratings"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "rating"
+                ],
+                "properties": {
+                  "rating": {
+                    "type": "number",
+                    "description": "Rating value (1-5 with 0.5 increments)",
+                    "enum": [
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ]
+                  },
+                  "comment": {
+                    "type": "string",
+                    "description": "Optional comment (5-600 characters)"
+                  }
+                },
+                "example": {
+                  "rating": 4.5,
+                  "comment": "Great experience!"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Rating created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "comment": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Rating created successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/api/v1/ratings/{id}": {
+      "get": {
+        "summary": "Retrieve a rating by ID",
+        "tags": [
+          "Ratings"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unique ID of the rating"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rating retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "comment": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Rating retrieved successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid or missing rating ID"
+          },
+          "404": {
+            "description": "Rating not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a rating by ID",
+        "tags": [
+          "Ratings"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Rating ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "rating"
+                ],
+                "properties": {
+                  "rating": {
+                    "type": "number",
+                    "description": "Rating value (1-5 with 0.5 increments)",
+                    "enum": [
+                      1,
+                      1.5,
+                      2,
+                      2.5,
+                      3,
+                      3.5,
+                      4,
+                      4.5,
+                      5
+                    ]
+                  },
+                  "comment": {
+                    "type": "string",
+                    "description": "Optional comment (5-600 characters)"
+                  }
+                },
+                "example": {
+                  "rating": 3.5,
+                  "comment": "Updated comment"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Rating updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "rating": {
+                          "type": "number"
+                        },
+                        "comment": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Rating updated successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or missing ID"
+          },
+          "404": {
+            "description": "Rating not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a rating by ID",
+        "tags": [
+          "Ratings"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Rating ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rating deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Rating deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid rating ID"
+          },
+          "404": {
+            "description": "Rating not found"
+          }
+        }
+      }
+    },
+    "/api/v1/userProfile": {
+      "get": {
+        "summary": "Get all user profiles",
+        "tags": [
+          "UserProfile"
+        ],
+        "responses": {
+          "200": {
+            "description": "List of user profiles retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "username": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "email": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User profile successfully retrieved"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new user profile",
+        "tags": [
+          "UserProfile"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "name",
+                  "email"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "username": "johndoe",
+                  "name": "John Doe",
+                  "email": "john@example.com"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User profile created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User profile created successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required fields"
+          }
+        }
+      }
+    },
+    "/api/v1/userProfile/{id}": {
+      "get": {
+        "summary": "Get a single user profile by ID",
+        "tags": [
+          "UserProfile"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "User profile ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User profile retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User profile successfully retrieved"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing user profile ID"
+          },
+          "404": {
+            "description": "User profile not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a user profile by ID",
+        "tags": [
+          "UserProfile"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "User profile ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  }
+                },
+                "example": {
+                  "name": "John Smith",
+                  "email": "johnsmith@example.com"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "User profile updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User profile updated successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing required fields or ID"
+          },
+          "404": {
+            "description": "User profile not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a user profile by ID",
+        "tags": [
+          "UserProfile"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "User profile ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User profile deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "User profile deleted successfully"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing user profile ID"
+          },
+          "404": {
+            "description": "User profile not found"
+          }
+        }
+      }
+    },
+    "/api/v1/watchlists": {
+      "get": {
+        "summary": "Retrieve all watchlists",
+        "tags": [
+          "Watchlist"
+        ],
+        "responses": {
+          "200": {
+            "description": "Watchlists successfully retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a new watchlist",
+        "tags": [
+          "Watchlist"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "username",
+                  "title",
+                  "status"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string"
+                  },
+                  "rating": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Watchlist created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid required fields"
+          }
+        }
+      }
+    },
+    "/api/v1/watchlists/userProfiles/{username}": {
+      "get": {
+        "summary": "Retrieve all watchlists for a specific username",
+        "tags": [
+          "Watchlist"
+        ],
+        "parameters": [
+          {
+            "name": "username",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 26
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Watchlists retrieved successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing or invalid username"
+          },
+          "404": {
+            "description": "No watchlists found for the username"
+          }
+        }
+      }
+    },
+    "/api/v1/watchlists/{id}": {
+      "get": {
+        "summary": "Retrieve a watchlist by its ID",
+        "tags": [
+          "Watchlist"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Watchlist successfully retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing watchlist ID"
+          },
+          "404": {
+            "description": "Watchlist not found"
+          }
+        }
+      },
+      "put": {
+        "summary": "Update a watchlist by its ID",
+        "tags": [
+          "Watchlist"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "status",
+                  "rating"
+                ],
+                "properties": {
+                  "status": {
+                    "type": "string"
+                  },
+                  "rating": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Watchlist updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing fields for update (status or rating)"
+          },
+          "404": {
+            "description": "Watchlist not found"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete a watchlist by its ID",
+        "tags": [
+          "Watchlist"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Watchlist deleted successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Watchlist"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing watchlist ID"
+          },
+          "404": {
+            "description": "Watchlist not found"
+          }
+        }
+      }
+    }
+  },
+  "tags": []
+}
