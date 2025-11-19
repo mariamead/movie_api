@@ -11,7 +11,7 @@ import {
     updateDocument,
     deleteDocument,
 } from "../repositories/firestoreRepository";
-import movieEvent from "../events/movieEvent";
+import movieEvent from "../emitters/movieEvent";
 
 const COLLECTION: string = "movies";
 

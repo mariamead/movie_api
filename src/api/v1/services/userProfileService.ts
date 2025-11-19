@@ -11,7 +11,7 @@ import {
     updateDocument,
     deleteDocument,
 } from "../repositories/firestoreRepository";
-import userProfileEvent from "../events/userProfileEvents";
+import userProfileEvent from "../emitters/userProfileEvents";
 
 
 const COLLECTION: string = "userProfile";
@@ -156,7 +156,7 @@ export const updateUserProfile = async (
 
     await updateDocument<UserProfile>(COLLECTION, id, updateUserProfile);
 
-    userProfileEvent.emit("deletedMovie", updateUserProfile);
+    userProfileEvent.emit("updatedUserProfile", updateUserProfile);
     
     return structuredClone(updateUserProfile);
 };
