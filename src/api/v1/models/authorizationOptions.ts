@@ -4,6 +4,6 @@
  * @example { hasRole: ["admin", "moderator"], allowSameUser: true } as AuthorizationOptions
  */
 export interface AuthorizationOptions {
-    hasRole: Array<"admin" | "moderator" | "user">;
+    hasRole: Array<"admin" | "moderator" | "users">;
     allowSameUser?: boolean;
 }

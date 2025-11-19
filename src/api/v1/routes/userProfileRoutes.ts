@@ -2,7 +2,9 @@ import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
 import { userProfileSchemas } from "../validations/userProfileValidation";
 import * as userProfileController from "../controllers/userProfileController";
-
+import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
+import { AuthorizationOptions } from "../models/authorizationOptions";
 
 const router: Router = express.Router();
 
@@ -40,6 +42,8 @@ const router: Router = express.Router();
 
 router.get(
     "/",
+    authenticate,
+    isAuthorized({ hasRole: ["admin"] } as AuthorizationOptions),
     userProfileController.getAllUserProfiles
 );
 
@@ -87,6 +91,11 @@ router.get(
  */
 router.get(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["admin", "moderator"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(userProfileSchemas.getUserProfileById),
     userProfileController.getUserProfileById
 );
@@ -146,6 +155,10 @@ router.get(
  */
 router.post(
     "/",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"],
+    } as AuthorizationOptions),
     validateRequest(userProfileSchemas.create),
     userProfileController.createUserProfile
 );
@@ -207,6 +220,11 @@ router.post(
  */
 router.put(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(userProfileSchemas.update),
     userProfileController.updateUserProfile
 );
@@ -247,6 +265,8 @@ router.put(
  */
 router.delete(
     "/:id",
+    authenticate,
+    isAuthorized({ hasRole: ["admin"] } as AuthorizationOptions),
     validateRequest(userProfileSchemas.delete),
     userProfileController.deleteUserProfile
 );

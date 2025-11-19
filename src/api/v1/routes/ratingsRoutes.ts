@@ -2,6 +2,9 @@ import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
 import * as ratingsController from "../controllers/ratingsController";
 import { ratingSchemas } from "../validations/ratingValidation";
+import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
+import { AuthorizationOptions } from "../models/authorizationOptions";
 
 
 
@@ -91,6 +94,10 @@ router.get(
  */
 router.get(
     "/:id",
+    authenticate,
+    isAuthorized({ 
+        hasRole: ["admin", "moderator"],
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.getRatingById),
     ratingsController.getRatingById,
 );
@@ -150,6 +157,10 @@ router.get(
  */
 router.post(
     "/",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"]
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.create),
     ratingsController.createRating,
 );
@@ -218,6 +229,11 @@ router.post(
  */
 router.put(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.update),
     ratingsController.updateRating,
 );
@@ -256,6 +272,11 @@ router.put(
  */
 router.delete(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.delete),
     ratingsController.deleteRating
 );

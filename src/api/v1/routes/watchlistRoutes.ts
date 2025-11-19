@@ -2,6 +2,9 @@ import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
 import { watchlistSchemas } from "../validations/watchlistValidation";
 import * as watchlistController from "../controllers/watchlistController";
+import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
+import { AuthorizationOptions } from "../models/authorizationOptions";
 
 
 const router: Router = express.Router();
@@ -23,6 +26,11 @@ const router: Router = express.Router();
  */
 router.get(
     "/",
+    authenticate,
+    isAuthorized({ 
+        hasRole: ["admin"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     watchlistController.getAllWatchlistItems
 );
 
@@ -55,6 +63,11 @@ router.get(
  */
 router.get(
     "/userProfiles/:username",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin" ],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(watchlistSchemas.getAllWatchlistByUsername),
     watchlistController.getAllWatchlistByUsername
 );
@@ -86,6 +99,8 @@ router.get(
  */
 router.get(
     "/:id",
+    authenticate,
+    isAuthorized({ hasRole: ["admin"]} as AuthorizationOptions),
     validateRequest(watchlistSchemas.getWatchlistById),
     watchlistController.getWatchlistById
 );
@@ -127,6 +142,10 @@ router.get(
  */
 router.post(
     "/",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin"]
+    } as AuthorizationOptions),
     validateRequest(watchlistSchemas.create),
     watchlistController.createWatchlist
 );
@@ -171,6 +190,11 @@ router.post(
  */
 router.put(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(watchlistSchemas.update),
     watchlistController.updateWatchlist
 );
@@ -205,6 +229,11 @@ router.put(
 
 router.delete(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(watchlistSchemas.delete),
     watchlistController.deleteWatchlist
 );
