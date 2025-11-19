@@ -130,7 +130,7 @@ router.get(
  *         description: No ratings found for the username
  */
 router.get(
-    "/:username",
+    "/userProfiles/:username",
     authenticate,
     isAuthorized({
         hasRole: ["users", "admin", "moderator"]
