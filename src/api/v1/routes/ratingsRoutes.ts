@@ -12,24 +12,33 @@ const router: Router = express.Router();
  * /api/v1/ratings:
  *   get:
  *     summary: Retrieve all ratings
- *     tags:
- *       - Ratings
+ *     tags: [Ratings]
  *     responses:
  *       200:
- *         description: List of ratings
+ *         description: List of ratings retrieved successfully
  *         content:
  *           application/json:
  *             schema:
  *               type: object
  *               properties:
- *                 success:
- *                   type: boolean
- *                 message:
- *                   type: string
  *                 data:
  *                   type: array
  *                   items:
- *                     $ref: '#/components/schemas/Rating'
+ *                     type: object
+ *                     properties:
+ *                       id:
+ *                         type: string
+ *                       rating:
+ *                         type: number
+ *                       comment:
+ *                         type: string
+ *                       createdAt:
+ *                         type: string
+ *                       updatedAt:
+ *                         type: string
+ *                 message:
+ *                   type: string
+ *                   example: Ratings retrieved successfully
  */
 router.get(
     "/",
@@ -41,8 +50,7 @@ router.get(
  * /api/v1/ratings/{id}:
  *   get:
  *     summary: Retrieve a rating by ID
- *     tags:
- *       - Ratings
+ *     tags: [Ratings]
  *     parameters:
  *       - in: path
  *         name: id
@@ -56,9 +64,30 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/Rating'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     rating:
+ *                       type: number
+ *                     comment:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                     updatedAt:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: Rating retrieved successfully
  *       400:
  *         description: Invalid or missing rating ID
+ *       
+ *       404:
+ *         description: Rating not found
+ *         
  */
 router.get(
     "/:id",
@@ -71,8 +100,7 @@ router.get(
  * /api/v1/ratings:
  *   post:
  *     summary: Create a new rating
- *     tags:
- *       - Ratings
+ *     tags: [Ratings]
  *     requestBody:
  *       required: true
  *       content:
@@ -98,9 +126,27 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/Rating'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     rating:
+ *                       type: number
+ *                     comment:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                     updatedAt:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: Rating created successfully
  *       400:
  *         description: Validation error
+ *       
  */
 router.post(
     "/",
@@ -113,8 +159,7 @@ router.post(
  * /api/v1/ratings/{id}:
  *   put:
  *     summary: Update a rating by ID
- *     tags:
- *       - Ratings
+ *     tags: [Ratings]
  *     parameters:
  *       - in: path
  *         name: id
@@ -147,9 +192,29 @@ router.post(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/Rating'
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: string
+ *                     rating:
+ *                       type: number
+ *                     comment:
+ *                       type: string
+ *                     createdAt:
+ *                       type: string
+ *                     updatedAt:
+ *                       type: string
+ *                 message:
+ *                   type: string
+ *                   example: Rating updated successfully
  *       400:
  *         description: Validation error or missing ID
+
+ *       404:
+ *         description: Rating not found
  */
 router.put(
     "/:id",
@@ -162,8 +227,7 @@ router.put(
  * /api/v1/ratings/{id}:
  *   delete:
  *     summary: Delete a rating by ID
- *     tags:
- *       - Ratings
+ *     tags: [Ratings]
  *     parameters:
  *       - in: path
  *         name: id
@@ -174,8 +238,21 @@ router.put(
  *     responses:
  *       200:
  *         description: Rating deleted successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 data:
+ *                   type: string
+ *                   nullable: true
+ *                 message:
+ *                   type: string
+ *                   example: Rating deleted successfully
  *       400:
  *         description: Missing or invalid rating ID
+ *       404:
+ *         description: Rating not found
  */
 router.delete(
     "/:id",

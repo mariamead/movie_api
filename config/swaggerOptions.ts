@@ -7,10 +7,10 @@ const swaggerOptions: Options = {
     definition: {
         openapi: "3.1.0",
         info: {
-            title: "Demo Application API Documentation",
+            title: "Movie Application API Documentation",
             version: "1.0.0",
             description:
-                "This is the API documentation for our in class demo application",
+                "This is the API documentation for a movie application for watchlists and ratings for users",
         },
         servers: [
             {

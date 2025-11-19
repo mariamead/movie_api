@@ -1,7 +1,7 @@
 # Movie API
 
 This is a API project that will allow you to search for movies, rate movies and add movies to your watch list.
-You will be able to seach for movies by genre for the user and Id my administration. This project will demontrate what
+You will be able to search for movies by genre for the user and Id my administration. This project will demonstrate what
 was learned in our Backend development course to apply all our modules into one large project.
 
 ## Features
