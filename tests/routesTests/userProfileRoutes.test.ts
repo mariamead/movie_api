@@ -5,6 +5,7 @@ import { HTTP_STATUS } from "../../src/constants/httpConstants";
 
 
 
+
 jest.mock("../../src/api/v1/controllers/userProfileController", () => ({
     getAllUserProfiles: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
     getUserProfileById: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
@@ -15,6 +16,8 @@ jest.mock("../../src/api/v1/controllers/userProfileController", () => ({
 
 
 describe("User Profile Routes", () => {
+    process.env.FIREBASE_PROJECT_ID = "test-project";
+    process.env.NODE_ENV = "test";
     afterEach(() => {
         jest.clearAllMocks();
     });

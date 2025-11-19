@@ -4,7 +4,6 @@ import * as movieController from "../../src/api/v1/controllers/movieController";
 import { HTTP_STATUS } from "../../src/constants/httpConstants";
 
 
-
 jest.mock("../../src/api/v1/controllers/movieController", () => ({
     getAllMovies: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),
     getMovieById: jest.fn((req, res) => res.status(HTTP_STATUS.OK).send()),

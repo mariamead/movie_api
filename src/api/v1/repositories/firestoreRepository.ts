@@ -9,6 +9,10 @@ type FirestoreDataTypes =
     | Timestamp
     | FieldValue;
 
+    /**
+     * Interface that represents a field name and its value
+     * for Firestore document.
+     */
 interface FieldValuePair {
     fieldName: string;
     fieldValue: FirestoreDataTypes;

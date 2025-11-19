@@ -60,6 +60,7 @@ export const getMovieById = async (id: string): Promise<Movie> => {
 /**
  * Creates a new movie 
  * @param movieData - The data for the new movie (title, description, genre)
+ * optional rating.
  * @returns The created movie with generated ID
  */
 export const createMovie = async (movieData: {

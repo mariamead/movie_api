@@ -67,8 +67,9 @@ export const getRatingById = async (id: string): Promise<Rating> => {
 
 /**
  * Creates a new rating
- * @param ratingData - The data for the new rating (rating and/or comment)
- * @returns 
+ * @param ratingData - The data for the new rating (movieId, username, rating)
+ * optional comment
+ * @returns The created rating
  */
 export const createRating = async (ratingData: {
     movieId: string;
@@ -122,7 +123,7 @@ export const updateRating = async (
 /**
  * Deletes a rating from database
  * @param id - The ID of the rating to delete
- * @throws - Eror if the rating with given ID is not found
+ * @throws - Error if the rating with given ID is not found
  */
 export const deleteRating = async (id: string): Promise<void> => {
     const rating: Rating = await getRatingById(id);

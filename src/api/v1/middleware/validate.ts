@@ -3,12 +3,19 @@ import { ObjectSchema } from "joi";
 import { MiddlewareFunction } from "../types/express";
 import { HTTP_STATUS } from "../../../constants/httpConstants";
 
+/**
+ * Interface for Request Schema parts of a request.
+ */
 export interface RequestSchema {
     body?: ObjectSchema;
     params?: ObjectSchema;
     query?: ObjectSchema;
 }
 
+/**
+ * List of validation options to chose in validate request function
+ * options is a parameter for stripping request payloads. 
+ */
 interface ValidationOptions {
     stripBody?: boolean;
     stripQuery?: boolean;
@@ -22,7 +29,7 @@ interface ValidationOptions {
  * @param schemas - Object containing separate schemas for body, params, 
  * and query
  * @param options - Validation options for stripping request payloads
- * @returns Expres middleware function that performs the validation
+ * @returns Express middleware function that performs the validation
  */
 export const validateRequest = (
     schemas: RequestSchema,

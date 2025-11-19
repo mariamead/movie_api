@@ -2,6 +2,41 @@ import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
 
 
+/**
+ * @openapi
+ * components:
+ *   schemas:
+ *     UserProfile:
+ *       type: object
+ *       required:
+ *         - id
+ *         - username
+ *         - name
+ *         - email
+ *       properties:
+ *         id:
+ *           type: string
+ *           description: Unique ID of the user profile
+ *           example: abc123
+ *         username:
+ *           type: string
+ *           description: Username of the user (5-26 alphanumeric characters)
+ *           example: johndoe
+ *         name:
+ *           type: string
+ *           description: Full name of the user
+ *           example: John Doe
+ *         email:
+ *           type: string
+ *           format: email
+ *           description: User's email address
+ *           example: john@example.com
+ *         createdAt:
+ *           type: string
+ *           format: date-time
+ *           description: Profile creation timestamp
+ *           example: 2025-11-17T15:00:00.000Z
+ */
 
 export const userProfileSchemas: Record<string, RequestSchema> = {
     //POST create user profile

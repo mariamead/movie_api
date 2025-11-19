@@ -30,7 +30,7 @@ export const getAllWatchlistItems = async (
 };
 
 /**
- * Manages requests and responses to retrieve watchlists by user ID
+ * Manages requests and responses to retrieve watchlists by username
  * @param req -The express request
  * @param res - The express response
  * @param next - The express middleware chaining function

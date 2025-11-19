@@ -66,9 +66,9 @@ export const getUserProfileById = async (id: string): Promise<UserProfile> => {
 };
 
 /**
- * 
+ * Creates a userProfile in the database
  * @param userProfileData - The data for the new user profile
- * (username, name, email, password)
+ * (username, name, email)
  * @returns - The created user profile with generated ID
  */
 export const createUserProfile = async (userProfileData: {

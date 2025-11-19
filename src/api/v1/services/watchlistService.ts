@@ -32,9 +32,9 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
 };
 
 /**
- * Retrieves all watchlists by a user ID from database
- * @param userId - The user ID attached to the watchlist
- * @returns - All watchlists that are attached to the user ID
+ * Retrieves all watchlists by a username from database
+ * @param userId - The username attached to the watchlist
+ * @returns - All watchlists that are attached to the username
  */
 export const getAllWatchlistByUsername = async (username: string): Promise<Watchlist[]> => {
     const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
@@ -76,7 +76,7 @@ export const getWatchlistById = async (id: string): Promise<Watchlist> => {
 };
 
 /**
- * Creates new watchlist
+ * Creates a new watchlist to the database
  * @param watchlistData - The data for the new watchlist item
  * @returns The created watchlist item with generated ID
  */

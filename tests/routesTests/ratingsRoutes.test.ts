@@ -15,6 +15,8 @@ jest.mock("../../src/api/v1/controllers/ratingsController", () => ({
 
 
 describe("Ratings Routes", () => {
+    process.env.FIREBASE_PROJECT_ID = "test-project";
+    process.env.NODE_ENV = "test";
     afterEach(() => {
         jest.clearAllMocks();
     });
