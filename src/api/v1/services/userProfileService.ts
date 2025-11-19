@@ -66,6 +66,33 @@ export const getUserProfileById = async (id: string): Promise<UserProfile> => {
 };
 
 /**
+ * Retrieves a single user profile by username from database
+ * @param id - The username of the User Profile to retrieve
+ * @returns -The user profile found
+ * @throws - Error if user profile with given ID is not found
+ */
+export const getUserProfileByUsername = async (username: string): Promise<UserProfile> => {
+    
+    const doc: DocumentSnapshot | null = await getDocumentById(COLLECTION, username);
+    if (!doc) {
+        throw new Error(`UserProfile with ${username} not found`);
+    }
+
+    const data: DocumentData | undefined = doc.data();
+    if (!data) {
+        throw new Error(`UserProfile with ID: ${username} not found`);
+    }
+
+    const  userProfile: UserProfile = {
+        id: doc.id,
+        ...data,
+    } as UserProfile;
+
+    return structuredClone(userProfile);
+    
+};
+
+/**
  * Creates a userProfile in the database
  * @param userProfileData - The data for the new user profile
  * (username, name, email)

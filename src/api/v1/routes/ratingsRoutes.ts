@@ -104,6 +104,43 @@ router.get(
 
 /**
  * @openapi
+ * /api/v1/ratings/userProfiles/{username}:
+ *   get:
+ *     summary: Retrieve all ratings for a specific username
+ *     tags:
+ *       - Watchlist
+ *     parameters:
+ *       - name: username
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *           minLength: 5
+ *           maxLength: 26
+ *     responses:
+ *       200:
+ *         description: Ratings retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Ratings'
+ *       400:
+ *         description: Missing or invalid username
+ *       404:
+ *         description: No ratings found for the username
+ */
+router.get(
+    "/:username",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"]
+    } as AuthorizationOptions),
+    validateRequest(ratingSchemas.getAllRatingsByUsername),
+    ratingsController.getAllRatingsByUsername
+);
+
+/**
+ * @openapi
  * /api/v1/ratings:
  *   post:
  *     summary: Create a new rating

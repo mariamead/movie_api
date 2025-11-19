@@ -66,6 +66,26 @@ export const getRatingById = async (id: string): Promise<Rating> => {
 };
 
 /**
+ * Retrieves ratings by username from the database 
+ * @param username - The username of the rating to retrieve
+ * @returns - The ratings as an array if found in the database
+ * @throws - Error if no rating found by username
+ */
+export const getAllRatingsByUsername = async (username: string): Promise<Rating[]> => {
+    const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
+
+    const ratings: Rating[] = snapshot.docs
+            .map((doc) => doc.data() as Rating)
+            .filter((rating) => rating.username === username);
+            
+    if(!ratings || ratings.length ===0) {
+        throw new Error(`Ratings with Username ${username} was not found`);
+    }
+
+    return structuredClone(ratings);
+};
+
+/**
  * Creates a new rating
  * @param ratingData - The data for the new rating (movieId, username, rating)
  * optional comment

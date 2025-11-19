@@ -55,6 +55,41 @@ export const getRatingById = async (
     }
 };
 
+/**
+ * Manages requests and responses to retrieve ratings by username
+ * @param req -The express request
+ * @param res - The express response
+ * @param next - The express middleware chaining function
+ */
+export const getAllRatingsByUsername = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { username } = req.params;
+
+        if(!username) {
+            res.status(HTTP_STATUS.BAD_REQUEST).json(
+                errorResponse("Missing username")
+            );
+
+        } else {
+            const ratings: Rating[] = await ratingsService
+                .getAllRatingsByUsername(username);
+
+            res.status(HTTP_STATUS.OK).json(
+                successResponse(
+                    ratings, 
+                    "Ratings were successfully retrieved"
+                )
+            );
+        }
+    } catch (error: unknown) {
+        next(error);
+    }
+};
+
 
 /**
  * Manages requests, responses and validation to create a Rating.
