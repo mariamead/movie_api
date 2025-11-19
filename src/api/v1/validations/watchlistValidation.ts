@@ -84,7 +84,7 @@ import { RequestSchema } from "../middleware/validate";
  *         rating:
  *           type: number
  *           minimum: 0
- *           maximum: 10
+ *           maximum: 5
  *       example:
  *         status: watched
  *         rating: 9
