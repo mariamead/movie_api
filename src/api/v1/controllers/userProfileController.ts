@@ -55,6 +55,34 @@ export const getUserProfileById = async (
     }
 };
 
+/**
+ * Manages requests and responses to retrieve user profile by username
+ * @param req The express Request
+ * @param res - The express Response
+ * @param next - The express middleware chaining function
+ */
+export const getUserProfileByUsername = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        const { username } = req.params;
+        if(!username) {
+            res.status(HTTP_STATUS.BAD_REQUEST).json(
+                errorResponse("Missing user profile username")
+            );
+        } else {
+            const userProfile: UserProfile = await userProfileService.getUserProfileById(username);
+            res.status(HTTP_STATUS.OK).json(
+                successResponse(userProfile, "User profile successfully retrieved")
+            );
+        }
+    } catch (error: unknown) {
+        next(error);
+    }
+};
+
 
 /**
  * Manages requests and responses to create a user profile

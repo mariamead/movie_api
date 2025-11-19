@@ -2,6 +2,9 @@ import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
 import * as movieController from "../controllers/movieController";
 import { movieSchema } from "../validations/movieValidation";
+import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
+import { AuthorizationOptions } from "../models/authorizationOptions";
 
 const router: Router = express.Router();
 
@@ -151,6 +154,8 @@ router.get(
  */
 router.post(
     "/",
+    authenticate,
+    isAuthorized({hasRole: ["admin"] } as AuthorizationOptions),
     validateRequest(movieSchema.create),
     movieController.createMovie
 );
@@ -220,6 +225,8 @@ router.post(
  */
 router.put(
     "/:id",
+    authenticate,
+    isAuthorized({ hasRole: ["admin"] } as AuthorizationOptions),
     validateRequest(movieSchema.update),
     movieController.updateMovie
 );
@@ -260,6 +267,8 @@ router.put(
  */
 router.delete(
     "/:id",
+    authenticate,
+    isAuthorized({ hasRole: ["admin"] } as AuthorizationOptions),
     validateRequest(movieSchema.delete),
     movieController.deleteMovie
 );

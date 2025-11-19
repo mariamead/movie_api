@@ -2,6 +2,9 @@ import express, { Router } from "express";
 import { validateRequest } from "../middleware/validate";
 import * as ratingsController from "../controllers/ratingsController";
 import { ratingSchemas } from "../validations/ratingValidation";
+import authenticate from "../middleware/authenticate";
+import isAuthorized from "../middleware/authorize";
+import { AuthorizationOptions } from "../models/authorizationOptions";
 
 
 
@@ -91,8 +94,49 @@ router.get(
  */
 router.get(
     "/:id",
+    authenticate,
+    isAuthorized({ 
+        hasRole: ["admin", "moderator"],
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.getRatingById),
     ratingsController.getRatingById,
+);
+
+/**
+ * @openapi
+ * /api/v1/ratings/userProfiles/{username}:
+ *   get:
+ *     summary: Retrieve all ratings for a specific username
+ *     tags:
+ *       - Watchlist
+ *     parameters:
+ *       - name: username
+ *         in: path
+ *         required: true
+ *         schema:
+ *           type: string
+ *           minLength: 5
+ *           maxLength: 26
+ *     responses:
+ *       200:
+ *         description: Ratings retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Ratings'
+ *       400:
+ *         description: Missing or invalid username
+ *       404:
+ *         description: No ratings found for the username
+ */
+router.get(
+    "/:username",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"]
+    } as AuthorizationOptions),
+    validateRequest(ratingSchemas.getAllRatingsByUsername),
+    ratingsController.getAllRatingsByUsername
 );
 
 /**
@@ -150,6 +194,10 @@ router.get(
  */
 router.post(
     "/",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"]
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.create),
     ratingsController.createRating,
 );
@@ -218,6 +266,11 @@ router.post(
  */
 router.put(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.update),
     ratingsController.updateRating,
 );
@@ -256,6 +309,11 @@ router.put(
  */
 router.delete(
     "/:id",
+    authenticate,
+    isAuthorized({
+        hasRole: ["users", "admin", "moderator"],
+        allowSameUser: true,
+    } as AuthorizationOptions),
     validateRequest(ratingSchemas.delete),
     ratingsController.deleteRating
 );
