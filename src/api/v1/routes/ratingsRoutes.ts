@@ -108,7 +108,7 @@ router.get(
  *   get:
  *     summary: Retrieve all ratings for a specific username
  *     tags:
- *       - Watchlist
+ *       - Ratings
  *     parameters:
  *       - name: username
  *         in: path
@@ -123,7 +123,7 @@ router.get(
  *         content:
  *           application/json:
  *             schema:
- *               $ref: '#/components/schemas/Ratings'
+ *               $ref: '#/components/schemas/Rating'
  *       400:
  *         description: Missing or invalid username
  *       404:
