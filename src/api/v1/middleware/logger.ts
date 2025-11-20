@@ -1,7 +1,7 @@
 import morgan from "morgan";
 import fs, {WriteStream} from "fs";
 import path from "path";
-import winston from "winston";
+import winston, { Logger } from "winston";
 import { Request, RequestHandler, Response } from "express";
 
 // ensure the logs directory actually exists '/logs'
@@ -33,15 +33,24 @@ const errorLogger: RequestHandler = morgan("combined", {
 const consoleLogger: RequestHandler = morgan("dev");
 
 // Logger for event using Winston level info
-const eventLogger = winston.createLogger({
+const eventLogger: Logger = winston.createLogger({
     level: "info",
     format: winston.format.combine(
         winston.format.timestamp(),
         winston.format.json()
     ),
     transports: [
+        //writes logs to the file  "../../../logs"
         new winston.transports.File({ filename: path.join(logsDirectory, "success.log"), level: "info" })
     ],
 });
+
+// added if not in production will log to console with this format
+// `${info.level}: ${info.message} JSON.stringify({ ...rest }) `
+if (process.env.NODE_ENV !== 'production') {
+  eventLogger.add(new winston.transports.Console({
+    format: winston.format.simple(),
+  }));
+}
 
 export { accessLogger, errorLogger, consoleLogger, eventLogger };
