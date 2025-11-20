@@ -143,14 +143,14 @@ router.get(
  *         
  */
 router.get(
-    "/:id",
+    "/:username",
     authenticate,
     isAuthorized({
         hasRole: ["user", "admin", "moderator"],
         allowSameUser: true,
     } as AuthorizationOptions),
-    validateRequest(userProfileSchemas.getUserProfileById),
-    userProfileController.getUserProfileById
+    validateRequest(userProfileSchemas.getUserProfileByUsername),
+    userProfileController.getUserProfileByUsername
 );
 
 /**
