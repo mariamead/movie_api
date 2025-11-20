@@ -11,6 +11,7 @@ import {
     updateDocument,
     deleteDocument,
 } from "../repositories/firestoreRepository";
+import userProfileEvent from "../emitters/userProfileEvents";
 
 
 const COLLECTION: string = "userProfile";
@@ -116,10 +117,14 @@ export const createUserProfile = async (userProfileData: {
         newUserProfile
     );
 
-    return structuredClone({
+    const createdUserProfile: UserProfile = {
             id: userProfileId,
             ...newUserProfile
-        } as UserProfile);
+        } as UserProfile;
+
+    userProfileEvent.emit("newUserProfile", createdUserProfile);
+
+    return structuredClone(createdUserProfile);
 
 };
 
@@ -150,6 +155,9 @@ export const updateUserProfile = async (
         updateUserProfile.email = userProfileData.email;
 
     await updateDocument<UserProfile>(COLLECTION, id, updateUserProfile);
+
+    userProfileEvent.emit("updatedUserProfile", updateUserProfile);
+    
     return structuredClone(updateUserProfile);
 };
 

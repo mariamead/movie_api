@@ -11,6 +11,7 @@ import {
     updateDocument,
     deleteDocument,
 } from "../repositories/firestoreRepository";
+import movieEvent from "../emitters/movieEvent";
 
 const COLLECTION: string = "movies";
 
@@ -76,8 +77,11 @@ export const createMovie = async (movieData: {
     };
 
     const movieId: string = await createDocument<Movie>(COLLECTION, newMovie);
+    const createdMovie: Movie = { id: movieId, ... newMovie} as Movie;
 
-    return structuredClone({ id: movieId, ... newMovie} as Movie);
+    movieEvent.emit("newMovie", createdMovie);
+
+    return structuredClone(createdMovie);
 
 };
 
@@ -121,4 +125,7 @@ export const deleteMovie = async (id: string): Promise<void> => {
     }
 
     await deleteDocument(COLLECTION, id);
-}
+
+    movieEvent.emit("deletedMovie", movie);
+    
+};

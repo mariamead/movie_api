@@ -12,6 +12,7 @@ import {
     deleteDocument,
     getDocumentsByFieldValues,
 } from "../repositories/firestoreRepository";
+import ratingEvent from "../emitters/ratingEvent";
 
 
 const COLLECTION: string = "ratings";
@@ -104,8 +105,11 @@ export const createRating = async (ratingData: {
     };
 
     const ratingId : string = await createDocument<Rating>(COLLECTION, newRating);
+    const createdRating: Rating = { id: ratingId, ...newRating} as Rating;
 
-    return structuredClone({ id: ratingId, ...newRating} as Rating);
+    ratingEvent.emit("newRating", createdRating);
+
+    return structuredClone(createdRating);
 };
 
 /**
@@ -135,6 +139,8 @@ export const updateRating = async (
         updateRating.comment = ratingData.comment;
 
     await updateDocument<Rating>(COLLECTION, id, updateRating);
+
+    ratingEvent.emit("updatedRating", updateRating);
 
     return structuredClone(updateRating);
 };
