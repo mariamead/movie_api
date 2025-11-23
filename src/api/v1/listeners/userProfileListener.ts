@@ -13,7 +13,7 @@ import { UserProfile } from "../models/userProfileModel";
 userProfileEvent.on("newUserProfile", (userProfile: UserProfile) => {
   // we could console.log here
   const eventTime = new Date().toISOString();
-  console.log(`New User Profile Added: ${userProfile.username}`);
+  console.log(`New User Profile Added: ${userProfile.id}`);
   //Add logging.
   eventLogger.info("New User Profile added", {
     id: userProfile.id,
@@ -34,7 +34,7 @@ userProfileEvent.on("newUserProfile", (userProfile: UserProfile) => {
 userProfileEvent.on("updatedUserProfile", (userProfile: UserProfile) => {
   // we could console.log here
   const eventTime = new Date().toISOString();
-  console.log(`User Profile updated: ${userProfile.username}`);
+  console.log(`User Profile updated: ${userProfile.id}`);
   //Add logging.
   eventLogger.info("User Profile updated", {
     id: userProfile.id,

@@ -11,6 +11,7 @@ import {
     updateDocument,
     deleteDocument,
 } from "../repositories/firestoreRepository";
+import watchlistEvent from "../emitters/watchlistEvent";
 
 const COLLECTION: string = "watchlists";
 
@@ -97,7 +98,10 @@ export const createWatchlist = async (watchlistData: {
         newWatchlist
     );
 
-    return structuredClone({ id: watchlistId, ...newWatchlist} as Watchlist);
+    const createdWatchlist: Watchlist = { id: watchlistId, ...newWatchlist} as Watchlist
+    watchlistEvent.emit("newWatchlist", createdWatchlist);
+
+    return structuredClone(createdWatchlist);
 };
 
 /**
@@ -129,6 +133,8 @@ export const updateWatchlist = async (
     }
 
     await updateDocument<Watchlist>(COLLECTION, id, updateWatchlist);
+    watchlistEvent.emit("updatedWatchlist", updateWatchlist);
+
     return structuredClone(updateWatchlist);
 };
 
