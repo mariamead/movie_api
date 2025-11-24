@@ -32,9 +32,9 @@ import { RequestSchema } from "../middleware/validate";
  *           $ref: '#/components/schemas/WatchStatus'
  *         rating:
  *           type: number
- *           description: Optional user rating (0–10)
+ *           description: Optional user rating (0–5)
  *           minimum: 0
- *           maximum: 10
+ *           maximum: 5
  *         createdAt:
  *           type: string
  *           format: date-time
@@ -149,8 +149,8 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
             status: Joi.string().optional().messages({
                 "string.empty": "Status cannot be empty",
             }),
-            rating: Joi.number().min(1).max(5).optional().messages({
-                "number.base": "Rating must be a number between 1 and 5",
+            rating: Joi.number().min(0).max(5).optional().messages({
+                "number.base": "Rating must be a number between 0 and 5",
             }),
         }),
     },
@@ -195,8 +195,8 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
             status: Joi.string().optional().messages({
                 "string.empty": "Status cannot be empty",
             }),
-            rating: Joi.number().min(1).max(5).optional().messages({
-                "number.base": "Rating must be a number between 1 and 5",
+            rating: Joi.number().min(0).max(5).optional().messages({
+                "number.base": "Rating must be a number between 0 and 5",
             }),
         }),
     },

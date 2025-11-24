@@ -73,12 +73,19 @@ export const getRatingById = async (id: string): Promise<Rating> => {
  * @throws - Error if no rating found by username
  */
 export const getAllRatingsByUsername = async (username: string): Promise<Rating[]> => {
-    const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
-
-    const ratings: Rating[] = snapshot.docs
-            .map((doc) => doc.data() as Rating)
-            .filter((rating) => rating.username === username);
-            
+    const snapshot: QuerySnapshot = await getDocumentsByFieldValues(COLLECTION,
+            [{ fieldName: "username", fieldValue: username }]
+        );
+        if(!snapshot || snapshot.docs.length === 0) {
+            throw new Error(`Ratings with username ${username} not found`);
+        }
+        const ratings: Rating[] = snapshot.docs.map((doc) => {
+                const data: DocumentData | undefined = doc.data();
+                return {
+                    id: doc.id,
+                    ...data
+                } as Rating;
+            });        
     if(!ratings || ratings.length ===0) {
         throw new Error(`Ratings with Username ${username} was not found`);
     }

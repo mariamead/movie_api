@@ -48,6 +48,56 @@ describe("Movies Service", () => {
         }));
     });
 
+    it("should get all Ratings by username successfully", async () => {
+            //arrange
+            const mockUsername: string = "testUsername";
+            const mockRatingData: Rating = {
+                id: "Test-Id",
+                movieId: "Test-Movie",
+                username: mockUsername,
+                rating: 3,
+                comment: "Test comment",
+
+                createdAt: new Date(),
+            };
+    
+            (firestoreRepository.getDocumentsByFieldValues as jest.Mock).mockResolvedValue({
+                 docs: [
+                    {
+                        id: mockRatingData.id,
+                        data: () => ({
+                            movieId: mockRatingData.movieId,
+                            username: mockRatingData.username,
+                            rating: mockRatingData.rating,
+                            comment: mockRatingData.comment,
+                            createdAt: mockRatingData.createdAt,
+                        }),
+                    },
+                ],
+            });
+    
+            //Act
+            const result: Rating[] = await ratingsService.getAllRatingsByUsername(mockUsername);
+    
+            // Assert
+            expect(firestoreRepository.getDocumentsByFieldValues).toHaveBeenCalledWith(
+                "ratings",
+                [{ fieldName: "username", fieldValue: mockUsername }]
+            );
+            expect(result).toEqual(
+                expect.arrayContaining([
+                    expect.objectContaining({
+                        id: mockRatingData.id,
+                        movieId: mockRatingData.movieId,
+                        username: mockRatingData.username,
+                        rating: mockRatingData.rating,
+                        comment: mockRatingData.comment,
+                        createdAt: mockRatingData.createdAt,
+                    }),
+                ])
+            );
+        });
+
     it("should create a Rating successfully", async () => {
         // Arrange
         const mockRatingData: {
