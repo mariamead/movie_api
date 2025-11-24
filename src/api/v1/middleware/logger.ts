@@ -41,7 +41,8 @@ const eventLogger: Logger = winston.createLogger({
     ),
     transports: [
         //writes logs to the file  "../../../logs"
-        new winston.transports.File({ filename: path.join(logsDirectory, "success.log"), level: "info" })
+        new winston.transports.File({ filename: path.join(logsDirectory, "success.log"), level: "info" }),
+        new winston.transports.File({ filename: path.join(logsDirectory, "warn.log"), level: "warn" }),
     ],
 });
 

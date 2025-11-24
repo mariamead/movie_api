@@ -2,6 +2,7 @@ import ratingEvent from "../emitters/ratingEvent";
 import { eventLogger } from "../middleware/logger";
 import { Rating } from "../models/ratingsModel";
 
+
 /**
  * Handles the "newRating" event.
  * 
@@ -11,8 +12,13 @@ import { Rating } from "../models/ratingsModel";
  * @param rating - The rating that was created 
  */
 ratingEvent.on("newRating", (rating: Rating) => {
-  // we could console.log here
+  if (!rating.id || !rating.movieId || !rating.username) {
+    eventLogger.warn("Incomplete rating update received", { ratingId: rating.id });
+    return;
+  }
+
   const eventTime = new Date().toISOString();
+
   console.log(`New Rating Added: ${rating.username}`);
   //Add logging.
   eventLogger.info("New Rating added", {
@@ -33,7 +39,11 @@ ratingEvent.on("newRating", (rating: Rating) => {
  * @param rating - The rating that was updated
  */
 ratingEvent.on("updatedRating", (rating: Rating) => {
-  // we could console.log here
+  if (!rating.id || !rating.movieId || !rating.username) {
+    eventLogger.warn("Incomplete rating update received", { ratingId: rating.id });
+    return;
+  }
+
   const eventTime = new Date().toISOString();
   console.log(`Rating updated: ${rating.username}`);
   //Add logging.
