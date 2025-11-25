@@ -27,6 +27,8 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
         return {
             id: doc.id,
             ...data,
+            createdAt: data.createdAt?.toDate() ?? null,
+            updatedAt: data.updatedAt?.toDate() ?? null
         } as Watchlist;
     });
 
@@ -49,7 +51,9 @@ export const getAllWatchlistByUsername = async (username: string): Promise<Watch
             const data: DocumentData | undefined = doc.data();
             return {
                 id: doc.id,
-                ...data
+                ...data,
+                createdAt: data.createdAt?.toDate() ?? null,
+                updatedAt: data.updatedAt?.toDate() ?? null
             } as Watchlist;
         });
     if(!watchlists || watchlists.length ===0) {
@@ -81,6 +85,8 @@ export const getWatchlistById = async (id: string): Promise<Watchlist> => {
     const watchlist: Watchlist = {
         id: data.id,
         ...data,
+        createdAt: data.createdAt?.toDate() ?? null,
+        updatedAt: data.updatedAt?.toDate() ?? null,
     } as Watchlist;
 
     return structuredClone(watchlist);

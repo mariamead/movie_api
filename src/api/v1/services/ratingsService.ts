@@ -83,7 +83,9 @@ export const getAllRatingsByUsername = async (username: string): Promise<Rating[
                 const data: DocumentData | undefined = doc.data();
                 return {
                     id: doc.id,
-                    ...data
+                    ...data,
+                    createdAt: data.createdAt?.toDate() ?? null,
+                    updatedAt: data.updatedAt?.toDate() ?? null,
                 } as Rating;
             });        
     if(!ratings || ratings.length ===0) {

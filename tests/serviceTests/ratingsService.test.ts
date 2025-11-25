@@ -8,7 +8,7 @@ jest.mock("../../config/firebaseConfig", () => ({
 }));
 jest.mock("../../src/api/v1/repositories/firestoreRepository");
 
-describe("Movies Service", () => {
+describe("Rating Service", () => {
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -22,7 +22,6 @@ describe("Movies Service", () => {
             username: "Test username",
             rating: 3,
             comment: "Test comment",
-            createdAt: new Date(),
         };
 
         (firestoreRepository.getDocumentById as jest.Mock).mockResolvedValue({
@@ -44,7 +43,6 @@ describe("Movies Service", () => {
             username: mockRatingData.username,
             rating: mockRatingData.rating,
             comment: mockRatingData.comment,
-            createdAt: mockRatingData.createdAt,
         }));
     });
 
@@ -57,8 +55,6 @@ describe("Movies Service", () => {
                 username: mockUsername,
                 rating: 3,
                 comment: "Test comment",
-
-                createdAt: new Date(),
             };
     
             (firestoreRepository.getDocumentsByFieldValues as jest.Mock).mockResolvedValue({
@@ -70,7 +66,6 @@ describe("Movies Service", () => {
                             username: mockRatingData.username,
                             rating: mockRatingData.rating,
                             comment: mockRatingData.comment,
-                            createdAt: mockRatingData.createdAt,
                         }),
                     },
                 ],
@@ -92,7 +87,6 @@ describe("Movies Service", () => {
                         username: mockRatingData.username,
                         rating: mockRatingData.rating,
                         comment: mockRatingData.comment,
-                        createdAt: mockRatingData.createdAt,
                     }),
                 ])
             );

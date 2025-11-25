@@ -23,7 +23,6 @@ describe("Watchlist Service", () => {
             title: "Test title",
             status: WatchStatus.Watching,
             rating: 3,
-            createdAt: new Date(),
         };
 
         (firestoreRepository.getDocumentById as jest.Mock).mockResolvedValue({
@@ -45,7 +44,6 @@ describe("Watchlist Service", () => {
             title: mockWatchlistData.title,
             status: mockWatchlistData.status,
             rating: mockWatchlistData.rating,
-            createdAt: mockWatchlistData.createdAt,
         }));
     });
 
@@ -58,7 +56,6 @@ describe("Watchlist Service", () => {
             title: "Test title",
             status: WatchStatus.Watching,
             rating: 3,
-            createdAt: new Date(),
         };
 
         (firestoreRepository.getDocumentsByFieldValues as jest.Mock).mockResolvedValue({
@@ -70,7 +67,6 @@ describe("Watchlist Service", () => {
                         title: mockWatchlistData.title,
                         status: mockWatchlistData.status,
                         rating: mockWatchlistData.rating,
-                        createdAt: mockWatchlistData.createdAt,
                     }),
                 },
             ],
@@ -92,7 +88,6 @@ describe("Watchlist Service", () => {
                     title: mockWatchlistData.title,
                     status: mockWatchlistData.status,
                     rating: mockWatchlistData.rating,
-                    createdAt: mockWatchlistData.createdAt,
                 }),
             ])
         );
