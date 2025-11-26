@@ -10,6 +10,7 @@ import {
     getDocumentById,
     updateDocument,
     deleteDocument,
+    getDocumentsByFieldValues,
 } from "../repositories/firestoreRepository";
 import watchlistEvent from "../emitters/watchlistEvent";
 
@@ -26,6 +27,8 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
         return {
             id: doc.id,
             ...data,
+            createdAt: data.createdAt?.toDate() ?? null,
+            updatedAt: data.updatedAt?.toDate() ?? null
         } as Watchlist;
     });
 
@@ -38,14 +41,25 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
  * @returns - All watchlists that are attached to the username
  */
 export const getAllWatchlistByUsername = async (username: string): Promise<Watchlist[]> => {
-    const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
-    const watchlists: Watchlist[] = snapshot.docs
-        .map((doc) => doc.data() as Watchlist)
-        .filter((watchlist) => watchlist.username === username);
+    const snapshot: QuerySnapshot = await getDocumentsByFieldValues(COLLECTION,
+        [{ fieldName: "username", fieldValue: username }]
+    );
+    if(!snapshot || snapshot.docs.length === 0) {
+        throw new Error(`Watchlists with username ${username} not found`);
+    }
+    const watchlists: Watchlist[] = snapshot.docs.map((doc) => {
+            const data: DocumentData | undefined = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                createdAt: data.createdAt?.toDate() ?? null,
+                updatedAt: data.updatedAt?.toDate() ?? null
+            } as Watchlist;
+        });
     if(!watchlists || watchlists.length ===0) {
         throw new Error (`Watchlists with Username ${username} was not found`)
     }
-        return structuredClone(watchlists)
+        return structuredClone(watchlists);
 };
 
 /**
@@ -71,6 +85,8 @@ export const getWatchlistById = async (id: string): Promise<Watchlist> => {
     const watchlist: Watchlist = {
         id: data.id,
         ...data,
+        createdAt: data.createdAt?.toDate() ?? null,
+        updatedAt: data.updatedAt?.toDate() ?? null,
     } as Watchlist;
 
     return structuredClone(watchlist);

@@ -66,6 +66,17 @@ describe("Watchlist Routes", () => {
 
     });
 
+    describe("GET /api/v1/watchlists/userProfiles/:username", () => {
+        it("should call getWatchlistByUsername controller", async () => {
+            await request(app)
+            .get("/api/v1/watchlists/userProfiles/testUsername")
+            .set("Authorization", "Bearer mockedToken");
+
+            expect(watchlistController.getAllWatchlistByUsername).toHaveBeenCalled();
+        });
+
+    });
+
     describe("POST /api/v1/watchlists/", () => {
         it("should call createWatchlist controller with valid data", async () => {
             const mockWatchlist = {

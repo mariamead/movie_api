@@ -9,7 +9,7 @@ jest.mock("../../config/firebaseConfig", () => ({
 }));
 jest.mock("../../src/api/v1/repositories/firestoreRepository");
 
-describe("Movies Service", () => {
+describe("Watchlist Service", () => {
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -23,7 +23,6 @@ describe("Movies Service", () => {
             title: "Test title",
             status: WatchStatus.Watching,
             rating: 3,
-            createdAt: new Date(),
         };
 
         (firestoreRepository.getDocumentById as jest.Mock).mockResolvedValue({
@@ -45,8 +44,53 @@ describe("Movies Service", () => {
             title: mockWatchlistData.title,
             status: mockWatchlistData.status,
             rating: mockWatchlistData.rating,
-            createdAt: mockWatchlistData.createdAt,
         }));
+    });
+
+        it("should get all Watchlists by username successfully", async () => {
+        //arrange
+        const mockUsername: string = "testUsername";
+        const mockWatchlistData: Watchlist = {
+            id: "Test-Id",
+            username: mockUsername,
+            title: "Test title",
+            status: WatchStatus.Watching,
+            rating: 3,
+        };
+
+        (firestoreRepository.getDocumentsByFieldValues as jest.Mock).mockResolvedValue({
+             docs: [
+                {
+                    id: mockWatchlistData.id,
+                    data: () => ({
+                        username: mockWatchlistData.username,
+                        title: mockWatchlistData.title,
+                        status: mockWatchlistData.status,
+                        rating: mockWatchlistData.rating,
+                    }),
+                },
+            ],
+        });
+
+        //Act
+        const result: Watchlist[] = await watchlistService.getAllWatchlistByUsername(mockUsername);
+
+        // Assert
+        expect(firestoreRepository.getDocumentsByFieldValues).toHaveBeenCalledWith(
+            "watchlists",
+            [{ fieldName: "username", fieldValue: mockUsername }]
+        );
+        expect(result).toEqual(
+            expect.arrayContaining([
+                expect.objectContaining({
+                    id: mockWatchlistData.id,
+                    username: mockUsername,
+                    title: mockWatchlistData.title,
+                    status: mockWatchlistData.status,
+                    rating: mockWatchlistData.rating,
+                }),
+            ])
+        );
     });
 
     it("should create a Watchlist successfully", async () => {

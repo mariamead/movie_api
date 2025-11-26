@@ -30,7 +30,7 @@ import { RequestSchema } from "../middleware/validate";
  *         rating:
  *           type: number
  *           format: float
- *           description: "Rating value between 1 and 5, allowed values: 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5"
+ *           description: "Rating value between 0 and 5, allowed values: 0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5"
  *           example: 4.5
  *         comment:
  *           type: string
@@ -65,9 +65,9 @@ export const ratingSchemas: Record<string, RequestSchema> = {
             rating: Joi.number()
                 .positive()
                 .precision(1)
-                .min(1)
+                .min(0)
                 .max(5)
-                .valid(1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
+                .valid(0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
                 .required()
                 .messages({
                 "any.required": "Rating is required",
@@ -75,7 +75,7 @@ export const ratingSchemas: Record<string, RequestSchema> = {
                 "number.min": "Rating must be at least 1",
                 "number.max": "Rating cannot be more than 5",
                 "any.only": "Rating must be one of the allowed "+
-                    "values: 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5",
+                    "values: 0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5",
             }),
             comment: Joi.string().optional().min(5).max(600).messages({
                 "string.min": "Comment must have more than 5 characters",
@@ -121,9 +121,9 @@ export const ratingSchemas: Record<string, RequestSchema> = {
             rating: Joi.number()
                 .positive()
                 .precision(1)
-                .min(1)
+                .min(0)
                 .max(5)
-                .valid(1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
+                .valid(0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
                 .required()
                 .messages({
                 "any.required": "Rating is required",
@@ -131,7 +131,7 @@ export const ratingSchemas: Record<string, RequestSchema> = {
                 "number.min": "Rating must be at least 1",
                 "number.max": "Rating cannot be more than 5",
                 "any.only": "Rating must be one of the allowed "+
-                    "values: 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5",
+                    "values: 0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5",
             }),
             comment: Joi.string().optional().min(5).max(600).messages({
                 "string.min": "Comment must have more than 5 characters",
