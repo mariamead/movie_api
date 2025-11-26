@@ -29,6 +29,10 @@ jest.mock("../../src/api/v1/middleware/authorize", () => {
     );
 });
 
+jest.mock("../../src/api/v1/middleware/validate", () => ({
+    validateRequest: jest.fn(() => (_req: any, _res: any, next: any) => next()),
+}));
+
 describe("User Profile Routes", () => {
     process.env.FIREBASE_PROJECT_ID = "test-project";
     process.env.NODE_ENV = "test";
@@ -55,13 +59,13 @@ describe("User Profile Routes", () => {
 
     });
 
-    describe("GET /api/v1/userProfiles/:username", () => {
+    describe("GET /api/v1/userProfiles/username/:username", () => {
         it("should call getUserProfileByUsername controller", async () => {
             await request(app)
-            .get("/api/v1/userProfiles/testUsername")
+            .get("/api/v1/userProfiles/username/testUsername")
             .set("Authorization", "Bearer mockedToken");
 
-            expect(userProfileController.getUserProfileById).toHaveBeenCalled();
+            expect(userProfileController.getUserProfileByUsername).toHaveBeenCalled();
         });
 
     });
@@ -70,6 +74,7 @@ describe("User Profile Routes", () => {
     describe("POST /api/v1/userProfiles/", () => {
         it("should call createUserProfile controller with valid data", async () => {
             const mockUserProfile = {
+                uid: "TestUID",
                 username: "TestUsername",
                 name: "Test name",
                 email: "test@example.com",
@@ -87,7 +92,7 @@ describe("User Profile Routes", () => {
         it("should call updateProfile controller with valid data", async () => {
             const mockUserProfile = {
                 name: "New Test name",
-                email: " New Test email",
+                email: "new@example.com",
             }; 
 
             await request(app)

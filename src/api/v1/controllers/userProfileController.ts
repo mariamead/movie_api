@@ -97,12 +97,19 @@ export const createUserProfile = async (
 ): Promise<void> => {
     try {
         const { username, name, email } = req.body;
-        if(!username || !name || !email) {
+        const uid: string | undefined = res.locals.uid;
+
+        if(!uid) {
+            res.status(HTTP_STATUS.BAD_REQUEST).json(
+                errorResponse("uid missing from firebase")
+            );
+        }else if(!username || !name || !email) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
                 errorResponse("Missing required fields")
             );
         } else {
             const newUserProfile: UserProfile = await userProfileService.createUserProfile({
+                uid,
                 username,
                 name,
                 email

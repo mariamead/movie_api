@@ -35,10 +35,10 @@ const router: Router = express.Router();
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Unauthorized: No token provided
+ *                   example: "Unauthorized: No token provided"
  *                 code:
  *                   type: string
- *                   example: TOKEN_NOT_FOUND
+ *                   example: "TOKEN_NOT_FOUND"
  *       403:
  *         description: Forbidden. Only admins can retrieve all watchlists.
  *         content:
@@ -48,10 +48,10 @@ const router: Router = express.Router();
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Forbidden: Insufficient role
+ *                   example: "Forbidden: Insufficient role"
  *                 code:
  *                   type: string
- *                   example: INSUFFICIENT_ROLE
+ *                   example: "INSUFFICIENT_ROLE"
  *       500:
  *         description: Internal server error
  *         content:
@@ -61,10 +61,10 @@ const router: Router = express.Router();
  *               properties:
  *                 message:
  *                   type: string
- *                   example: An unexpected error occurred
+ *                   example: "An unexpected error occurred"
  *                 code:
  *                   type: string
- *                   example: UNKNOWN_ERROR
+ *                   example: "UNKNOWN_ERROR"
  */
 router.get(
     "/",
@@ -111,10 +111,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Username is required
+ *                   example: "Username is required"
  *                 code:
  *                   type: string
- *                   example: INVALID_PARAMS
+ *                   example: "INVALID_PARAMS"
  *       403:
  *         description: Forbidden. User cannot access another user's watchlists without admin role.
  *         content:
@@ -124,10 +124,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Forbidden: Insufficient role
+ *                   example: "Forbidden: Insufficient role"
  *                 code:
  *                   type: string
- *                   example: INSUFFICIENT_ROLE
+ *                   example: "INSUFFICIENT_ROLE"
  *       404:
  *         description: No watchlists found for the username
  *         content:
@@ -137,10 +137,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: No watchlists found for this username
+ *                   example: "No watchlists found for this username"
  *                 code:
  *                   type: string
- *                   example: NOT_FOUND
+ *                   example: "NOT_FOUND"
  *       500:
  *         description: Internal server error
  *         content:
@@ -150,10 +150,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: An unexpected error occurred
+ *                   example: "An unexpected error occurred"
  *                 code:
  *                   type: string
- *                   example: UNKNOWN_ERROR
+ *                   example: "UNKNOWN_ERROR"
  */
 router.get(
     "/userProfiles/:username",
@@ -199,10 +199,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Watchlist ID is required
+ *                   example: "Watchlist ID is required"
  *                 code:
  *                   type: string
- *                   example: INVALID_PARAMS
+ *                   example: "INVALID_PARAMS"
  *       403:
  *         description: Forbidden. User does not have access to this watchlist
  *         content:
@@ -212,10 +212,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Forbidden: Insufficient role
+ *                   example: "Forbidden: Insufficient role"
  *                 code:
  *                   type: string
- *                   example: INSUFFICIENT_ROLE
+ *                   example: "INSUFFICIENT_ROLE"
  *       404:
  *         description: Watchlist not found
  *         content:
@@ -225,10 +225,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Watchlist not found
+ *                   example: "Watchlist not found"
  *                 code:
  *                   type: string
- *                   example: NOT_FOUND
+ *                   example: "NOT_FOUND"
  *       500:
  *         description: Internal server error
  *         content:
@@ -238,10 +238,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: An unexpected error occurred
+ *                   example: "An unexpected error occurred"
  *                 code:
  *                   type: string
- *                   example: UNKNOWN_ERROR
+ *                   example: "UNKNOWN_ERROR"
  */
 router.get(
     "/:id",
@@ -283,10 +283,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Missing required fields
+ *                   example: "Missing required fields"
  *                 code:
  *                   type: string
- *                   example: INVALID_PARAMS
+ *                   example: "INVALID_PARAMS"
  *       403:
  *         description: Forbidden. User does not have permission
  *         content:
@@ -296,10 +296,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Forbidden: Insufficient role
+ *                   example: "Forbidden: Insufficient role"
  *                 code:
  *                   type: string
- *                   example: INSUFFICIENT_ROLE
+ *                   example: "INSUFFICIENT_ROLE"
  *       500:
  *         description: Internal server error
  *         content:
@@ -309,10 +309,10 @@ router.get(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: An unexpected error occurred
+ *                   example: "An unexpected error occurred"
  *                 code:
  *                   type: string
- *                   example: UNKNOWN_ERROR
+ *                   example: "UNKNOWN_ERROR"
  */
 router.post(
     "/",
@@ -363,10 +363,10 @@ router.post(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Missing fields for update
+ *                   example: "Missing fields for update"
  *                 code:
  *                   type: string
- *                   example: INVALID_PARAMS
+ *                   example: "INVALID_PARAMS"
  *       403:
  *         description: Forbidden. User does not have permission to update this watchlist
  *         content:
@@ -376,10 +376,10 @@ router.post(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Forbidden: Insufficient role
+ *                   example: "Forbidden: Insufficient role"
  *                 code:
  *                   type: string
- *                   example: INSUFFICIENT_ROLE
+ *                   example: "INSUFFICIENT_ROLE"
  *       404:
  *         description: Watchlist entry not found
  *         content:
@@ -389,10 +389,10 @@ router.post(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Watchlist not found
+ *                   example: "Watchlist not found"
  *                 code:
  *                   type: string
- *                   example: NOT_FOUND
+ *                   example: "NOT_FOUND"
  *       500:
  *         description: Internal server error
  *         content:
@@ -402,10 +402,10 @@ router.post(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: An unexpected error occurred
+ *                   example: "An unexpected error occurred"
  *                 code:
  *                   type: string
- *                   example: UNKNOWN_ERROR
+ *                   example: "UNKNOWN_ERROR"
  */
 router.put(
     "/:id",
@@ -448,7 +448,7 @@ router.put(
  *                   nullable: true
  *                 message:
  *                   type: string
- *                   example: Watchlist deleted successfully
+ *                   example: "Watchlist deleted successfully"
  *       400:
  *         description: Missing or invalid watchlist ID
  *         content:
@@ -458,10 +458,10 @@ router.put(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Missing watchlist ID
+ *                   example: "Missing watchlist ID"
  *                 code:
  *                   type: string
- *                   example: INVALID_PARAMS
+ *                   example: "INVALID_PARAMS"
  *       403:
  *         description: Forbidden. User does not have permission to delete this watchlist
  *         content:
@@ -471,10 +471,10 @@ router.put(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Forbidden: Insufficient role
+ *                   example: "Forbidden: Insufficient role"
  *                 code:
  *                   type: string
- *                   example: INSUFFICIENT_ROLE
+ *                   example: "INSUFFICIENT_ROLE"
  *       404:
  *         description: Watchlist not found
  *         content:
@@ -484,10 +484,10 @@ router.put(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: Watchlist not found
+ *                   example: "Watchlist not found"
  *                 code:
  *                   type: string
- *                   example: NOT_FOUND
+ *                   example: "NOT_FOUND"
  *       500:
  *         description: Internal server error
  *         content:
@@ -497,10 +497,10 @@ router.put(
  *               properties:
  *                 message:
  *                   type: string
- *                   example: An unexpected error occurred
+ *                   example: "An unexpected error occurred"
  *                 code:
  *                   type: string
- *                   example: UNKNOWN_ERROR
+ *                   example: "UNKNOWN_ERROR"
  */
 router.delete(
     "/:id",

@@ -45,7 +45,7 @@ const router: Router = express.Router();
  *                         type: string
  *                 message:
  *                   type: string
- *                   example: Ratings retrieved successfully
+ *                   example: "Ratings retrieved successfully"
  */
 router.get(
     "/",
@@ -92,7 +92,7 @@ router.get(
  *                       type: string
  *                 message:
  *                   type: string
- *                   example: Rating retrieved successfully
+ *                   example: "Rating retrieved successfully"
  *       400:
  *         description: Invalid or missing rating ID
  *       404:
@@ -138,7 +138,7 @@ router.get(
  *                     $ref: '#/components/schemas/Rating'
  *                 message:
  *                   type: string
- *                   example: Ratings retrieved successfully
+ *                   example: "Ratings retrieved successfully"
  *       400:
  *         description: Missing or invalid username
  *       404:
@@ -199,7 +199,7 @@ router.get(
  *                   $ref: '#/components/schemas/Rating'
  *                 message:
  *                   type: string
- *                   example: Rating created successfully
+ *                   example: "Rating created successfully"
  *       400:
  *         description: Validation error
  */
@@ -272,7 +272,7 @@ router.post(
  *                       format: date-time
  *                 message:
  *                   type: string
- *                   example: Rating updated successfully
+ *                   example: "Rating updated successfully"
  *       400:
  *         description: Validation error or missing ID
  *       404:
@@ -316,7 +316,7 @@ router.put(
  *                   example: null
  *                 message:
  *                   type: string
- *                   example: Rating deleted successfully
+ *                   example: "Rating deleted successfully"
  *       400:
  *         description: Missing or invalid rating ID
  *       404:

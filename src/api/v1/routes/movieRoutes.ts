@@ -28,7 +28,7 @@ const router: Router = express.Router();
  *                     $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movies retrieved successfully
+ *                   example: "Movies retrieved successfully"
  */
 router.get("/", movieController.getAllMovies);
 
@@ -57,7 +57,7 @@ router.get("/", movieController.getAllMovies);
  *                   $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movie retrieved successfully
+ *                   example: "Movie retrieved successfully"
  *       400:
  *         description: Missing movie ID
  *       404:
@@ -100,7 +100,7 @@ router.get(
  *                   $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movie created successfully
+ *                   example: "Movie created successfully"
  *       400:
  *         description: Missing or invalid movie fields
  *       401:
@@ -160,7 +160,7 @@ router.post(
  *                   $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movie updated successfully
+ *                   example: "Movie updated successfully"
  *       400:
  *         description: Missing required fields or invalid movie ID
  *       401:
@@ -206,7 +206,7 @@ router.put(
  *                   nullable: true
  *                 message:
  *                   type: string
- *                   example: Movie deleted successfully
+ *                   example: "Movie deleted successfully"
  *       400:
  *         description: Missing or invalid movie ID
  *       401:

@@ -117,7 +117,7 @@ describe("Validation Middleware", () => {
         expect(mockNext).not.toHaveBeenCalled();
         expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
         expect(mockRes.json).toHaveBeenCalledWith({
-            error: "Validation error: Body: \"rating\" must be greater than or equal to 0",
+            error: "Validation error: Body: Rating must be one of the allowed values: 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, Body: Rating must be at least 0",
         });
     });
 });

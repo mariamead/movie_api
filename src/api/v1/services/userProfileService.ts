@@ -100,6 +100,7 @@ export const getUserProfileByUsername = async (username: string): Promise<UserPr
  * @returns - The created user profile with generated ID
  */
 export const createUserProfile = async (userProfileData: {
+    uid: string,
     username: string,
     name: string,
     email: string,

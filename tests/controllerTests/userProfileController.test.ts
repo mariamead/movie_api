@@ -166,14 +166,16 @@ describe("Ratings Controller", () => {
 
             const mockUserProfile: UserProfile = {
                 id: "Test id",
-                    uid: "Firebase id",
-                    username: "test username",
-                    name: "Test name",
-                    email: "Test email",
-                    createdAt: new Date(),
+                uid: "Firebase id",
+                username: "test username",
+                name: "Test name",
+                email: "Test email",
+                createdAt: new Date(),
             };
 
             mockReq.body = mockBody;
+            mockRes.locals = { uid: "Firebase id" };
+            
             (userProfileService.createUserProfile as jest.Mock).mockReturnValue(mockUserProfile);
 
             await userProfileController.createUserProfile(
