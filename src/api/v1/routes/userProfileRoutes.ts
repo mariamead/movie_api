@@ -12,8 +12,11 @@ const router: Router = express.Router();
  * @openapi
  * /api/v1/userProfile:
  *   get:
- *     summary: Get all user profiles
+ *     summary: Retrieve all user profiles (Admin only)
+ *     description: Returns a list of all user profiles in the system. Accessible only by users with the "admin" role.
  *     tags: [UserProfile]
+ *     security:
+ *       - bearerAuth: []   # Requires a valid Bearer token
  *     responses:
  *       200:
  *         description: List of user profiles retrieved successfully
@@ -25,21 +28,37 @@ const router: Router = express.Router();
  *                 data:
  *                   type: array
  *                   items:
- *                     type: object
- *                     properties:
- *                       id:
- *                         type: string
- *                       username:
- *                         type: string
- *                       name:
- *                         type: string
- *                       email:
- *                         type: string
+ *                     $ref: '#/components/schemas/UserProfile'
  *                 message:
  *                   type: string
  *                   example: User profile successfully retrieved
+ *       401:
+ *         description: Unauthorized. Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized: No token provided
+ *                 code:
+ *                   type: string
+ *                   example: TOKEN_NOT_FOUND
+ *       403:
+ *         description: Forbidden. User does not have the required role
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Forbidden: Insufficient role
+ *                 code:
+ *                   type: string
+ *                   example: INSUFFICIENT_ROLE
  */
-
 router.get(
     "/",
     authenticate,
@@ -52,7 +71,10 @@ router.get(
  * /api/v1/userProfile/{id}:
  *   get:
  *     summary: Get a single user profile by ID
+ *     description: Retrieve a user profile by its ID. Accessible by admin, moderator, or the user themselves.
  *     tags: [UserProfile]
+ *     security:
+ *       - bearerAuth: []   # Requires a valid Bearer token
  *     parameters:
  *       - name: id
  *         in: path
@@ -69,25 +91,62 @@ router.get(
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     username:
- *                       type: string
- *                     name:
- *                       type: string
- *                     email:
- *                       type: string
+ *                   $ref: '#/components/schemas/UserProfile'
  *                 message:
  *                   type: string
  *                   example: User profile successfully retrieved
  *       400:
- *         description: Missing user profile ID
- *        
+ *         description: Missing or invalid user profile ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: ID is required
+ *                 code:
+ *                   type: string
+ *                   example: ID_REQUIRED
+ *       401:
+ *         description: Unauthorized. Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized: No token provided
+ *                 code:
+ *                   type: string
+ *                   example: TOKEN_NOT_FOUND
+ *       403:
+ *         description: Forbidden. User does not have the required role
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Forbidden: Insufficient role
+ *                 code:
+ *                   type: string
+ *                   example: INSUFFICIENT_ROLE
  *       404:
  *         description: User profile not found
- *         
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: User profile not found
+ *                 code:
+ *                   type: string
+ *                   example: USER_PROFILE_NOT_FOUND
  */
 router.get(
     "/:id",
@@ -105,14 +164,19 @@ router.get(
  * /api/v1/userProfile/{username}:
  *   get:
  *     summary: Get a single user profile by username
+ *     description: Retrieve a user profile by its username. Accessible by admin, moderator, or the user themselves.
  *     tags: [UserProfile]
+ *     security:
+ *       - bearerAuth: []   # Requires a valid Bearer token
  *     parameters:
  *       - name: username
  *         in: path
  *         required: true
  *         schema:
  *           type: string
- *         description: User profile username
+ *           minLength: 5
+ *           maxLength: 26
+ *         description: User profile username (5-26 alphanumeric characters)
  *     responses:
  *       200:
  *         description: User profile retrieved successfully
@@ -122,25 +186,62 @@ router.get(
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     username:
- *                       type: string
- *                     name:
- *                       type: string
- *                     email:
- *                       type: string
+ *                   $ref: '#/components/schemas/UserProfile'
  *                 message:
  *                   type: string
  *                   example: User profile successfully retrieved
  *       400:
- *         description: Missing user profile username
- *        
+ *         description: Missing or invalid username
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Username is required
+ *                 code:
+ *                   type: string
+ *                   example: USERNAME_REQUIRED
+ *       401:
+ *         description: Unauthorized. Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized: No token provided
+ *                 code:
+ *                   type: string
+ *                   example: TOKEN_NOT_FOUND
+ *       403:
+ *         description: Forbidden. User does not have the required role
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Forbidden: Insufficient role
+ *                 code:
+ *                   type: string
+ *                   example: INSUFFICIENT_ROLE
  *       404:
  *         description: User profile not found
- *         
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: User profile not found
+ *                 code:
+ *                   type: string
+ *                   example: USER_PROFILE_NOT_FOUND
  */
 router.get(
     "/:username",
@@ -158,7 +259,10 @@ router.get(
  * /api/v1/userProfile:
  *   post:
  *     summary: Create a new user profile
+ *     description: Create a new user profile. Accessible by users with role `user`, `admin`, or `moderator`.
  *     tags: [UserProfile]
+ *     security:
+ *       - bearerAuth: []  # Requires a valid Bearer token
  *     requestBody:
  *       required: true
  *       content:
@@ -172,14 +276,17 @@ router.get(
  *             properties:
  *               username:
  *                 type: string
+ *                 description: Unique username (5-26 alphanumeric characters)
+ *                 example: johndoe
  *               name:
  *                 type: string
+ *                 description: Full name of the user
+ *                 example: John Doe
  *               email:
  *                 type: string
- *             example:
- *               username: johndoe
- *               name: John Doe
- *               email: john@example.com
+ *                 format: email
+ *                 description: User's email address (only `.com` and `.ca` allowed)
+ *                 example: john@example.com
  *     responses:
  *       201:
  *         description: User profile created successfully
@@ -189,22 +296,49 @@ router.get(
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     username:
- *                       type: string
- *                     name:
- *                       type: string
- *                     email:
- *                       type: string
+ *                   $ref: '#/components/schemas/UserProfile'
  *                 message:
  *                   type: string
  *                   example: User profile created successfully
  *       400:
- *         description: Missing required fields
- *       
+ *         description: Validation error or missing required fields
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Username is required
+ *                 code:
+ *                   type: string
+ *                   example: USERNAME_REQUIRED
+ *       401:
+ *         description: Unauthorized. Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized: No token provided
+ *                 code:
+ *                   type: string
+ *                   example: TOKEN_NOT_FOUND
+ *       403:
+ *         description: Forbidden. User does not have the required role
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Forbidden: Insufficient role
+ *                 code:
+ *                   type: string
+ *                   example: INSUFFICIENT_ROLE
  */
 router.post(
     "/",
@@ -221,10 +355,13 @@ router.post(
  * /api/v1/userProfile/{id}:
  *   put:
  *     summary: Update a user profile by ID
+ *     description: Update the name or email of a user profile. Accessible by the user themselves or by admins.
  *     tags: [UserProfile]
+ *     security:
+ *       - bearerAuth: []  # Requires a valid Bearer token
  *     parameters:
- *       - in: path
- *         name: id
+ *       - name: id
+ *         in: path
  *         required: true
  *         schema:
  *           type: string
@@ -238,11 +375,13 @@ router.post(
  *             properties:
  *               name:
  *                 type: string
+ *                 description: Full name of the user
+ *                 example: John Smith
  *               email:
  *                 type: string
- *             example:
- *               name: John Smith
- *               email: johnsmith@example.com
+ *                 format: email
+ *                 description: User's email address
+ *                 example: johnsmith@example.com
  *     responses:
  *       200:
  *         description: User profile updated successfully
@@ -252,24 +391,62 @@ router.post(
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     username:
- *                       type: string
- *                     name:
- *                       type: string
- *                     email:
- *                       type: string
+ *                   $ref: '#/components/schemas/UserProfile'
  *                 message:
  *                   type: string
  *                   example: User profile updated successfully
  *       400:
- *         description: Missing required fields or ID
- *   
+ *         description: Missing required fields or invalid ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: ID is required
+ *                 code:
+ *                   type: string
+ *                   example: ID_REQUIRED
+ *       401:
+ *         description: Unauthorized. Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized: No token provided
+ *                 code:
+ *                   type: string
+ *                   example: TOKEN_NOT_FOUND
+ *       403:
+ *         description: Forbidden. User does not have the required role or is not allowed to update this profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Forbidden: Insufficient role
+ *                 code:
+ *                   type: string
+ *                   example: INSUFFICIENT_ROLE
  *       404:
  *         description: User profile not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: User profile not found
+ *                 code:
+ *                   type: string
+ *                   example: USER_NOT_FOUND
  */
 router.put(
     "/:id",
@@ -287,14 +464,17 @@ router.put(
  * /api/v1/userProfile/{id}:
  *   delete:
  *     summary: Delete a user profile by ID
+ *     description: Delete a user profile. Only accessible by admins.
  *     tags: [UserProfile]
+ *     security:
+ *       - bearerAuth: []  # Requires a valid Bearer token
  *     parameters:
- *       - in: path
- *         name: id
+ *       - name: id
+ *         in: path
  *         required: true
  *         schema:
  *           type: string
- *         description: User profile ID
+ *         description: User profile ID to delete
  *     responses:
  *       200:
  *         description: User profile deleted successfully
@@ -306,15 +486,62 @@ router.put(
  *                 data:
  *                   type: string
  *                   nullable: true
+ *                   example: null
  *                 message:
  *                   type: string
  *                   example: User profile deleted successfully
  *       400:
- *         description: Missing user profile ID
- * 
+ *         description: Missing or invalid user profile ID
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: ID is required
+ *                 code:
+ *                   type: string
+ *                   example: ID_REQUIRED
+ *       401:
+ *         description: Unauthorized. Missing or invalid token
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Unauthorized: No token provided
+ *                 code:
+ *                   type: string
+ *                   example: TOKEN_NOT_FOUND
+ *       403:
+ *         description: Forbidden. Only admins can delete a user profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Forbidden: Insufficient role
+ *                 code:
+ *                   type: string
+ *                   example: INSUFFICIENT_ROLE
  *       404:
  *         description: User profile not found
- *         
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: User profile not found
+ *                 code:
+ *                   type: string
+ *                   example: USER_NOT_FOUND
  */
 router.delete(
     "/:id",

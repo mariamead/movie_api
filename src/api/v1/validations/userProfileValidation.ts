@@ -110,9 +110,11 @@ export const userProfileSchemas: Record<string, RequestSchema> = {
             name: Joi.string().optional().messages({
                 "string.empty": "Name cannot be empty",
             }),
-            email: Joi.string().optional().messages({
+            email: Joi.string().email({minDomainSegments: 2, tlds: { allow: ['com',"ca"]}}).optional().messages({
+                "string.email": "Email must be a valid .com or .ca address",
                 "string.empty": "Email cannot be empty",
             }),
+
         }),
     },
     // DELETE - delete user profile
