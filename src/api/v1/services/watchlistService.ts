@@ -41,10 +41,10 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
  * @returns - All watchlists that are attached to the username
  */
 export const getAllWatchlistByUsername = async (username: string): Promise<Watchlist[]> => {
-    const snapshot: QuerySnapshot = await getDocumentsByFieldValues(COLLECTION,
+    const snapshot: QuerySnapshot<DocumentData> = await getDocumentsByFieldValues(COLLECTION,
         [{ fieldName: "username", fieldValue: username }]
     );
-    if(!snapshot || snapshot.docs.length === 0) {
+    if(snapshot.empty) {
         throw new Error(`Watchlists with username ${username} not found`);
     }
     const watchlists: Watchlist[] = snapshot.docs.map((doc) => {
@@ -56,9 +56,7 @@ export const getAllWatchlistByUsername = async (username: string): Promise<Watch
                 updatedAt: data.updatedAt?.toDate() ?? null
             } as Watchlist;
         });
-    if(!watchlists || watchlists.length ===0) {
-        throw new Error (`Watchlists with Username ${username} was not found`)
-    }
+        
         return structuredClone(watchlists);
 };
 

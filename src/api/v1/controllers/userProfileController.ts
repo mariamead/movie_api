@@ -73,7 +73,7 @@ export const getUserProfileByUsername = async (
                 errorResponse("Missing user profile username")
             );
         } else {
-            const userProfile: UserProfile = await userProfileService.getUserProfileById(username);
+            const userProfile: UserProfile = await userProfileService.getUserProfileByUsername(username);
             res.status(HTTP_STATUS.OK).json(
                 successResponse(userProfile, "User profile successfully retrieved")
             );

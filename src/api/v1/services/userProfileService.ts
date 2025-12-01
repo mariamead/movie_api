@@ -2,6 +2,7 @@ import {
     QuerySnapshot,
     DocumentData,
     DocumentSnapshot,
+    QueryDocumentSnapshot,
 } from "firebase-admin/firestore";
 import { UserProfile } from "../models/userProfileModel";
 import {
@@ -10,6 +11,7 @@ import {
     getDocumentById,
     updateDocument,
     deleteDocument,
+    getDocumentsByFieldValues,
 } from "../repositories/firestoreRepository";
 import userProfileEvent from "../emitters/userProfileEvents";
 
@@ -70,16 +72,19 @@ export const getUserProfileById = async (id: string): Promise<UserProfile> => {
  * Retrieves a single user profile by username from database
  * @param id - The username of the User Profile to retrieve
  * @returns -The user profile found
- * @throws - Error if user profile with given ID is not found
+ * @throws - Error if user profile with given username is not found
  */
 export const getUserProfileByUsername = async (username: string): Promise<UserProfile> => {
     
-    const doc: DocumentSnapshot | null = await getDocumentById(COLLECTION, username);
-    if (!doc) {
+    const snapshot: QuerySnapshot<DocumentData> = await getDocumentsByFieldValues(
+        COLLECTION, 
+        [{fieldName: "username", fieldValue: username }],
+    );
+    if (snapshot.empty) {
         throw new Error(`UserProfile with ${username} not found`);
     }
-
-    const data: DocumentData | undefined = doc.data();
+    const doc: QueryDocumentSnapshot<DocumentData> = snapshot.docs[0]
+    const data = doc.data();
     if (!data) {
         throw new Error(`UserProfile with ID: ${username} not found`);
     }
@@ -87,6 +92,8 @@ export const getUserProfileByUsername = async (username: string): Promise<UserPr
     const  userProfile: UserProfile = {
         id: doc.id,
         ...data,
+        createdAt: data.createdAt?.toDate() ?? null,
+        updatedAt: data.updatedAt?.toDate() ?? null,
     } as UserProfile;
 
     return structuredClone(userProfile);

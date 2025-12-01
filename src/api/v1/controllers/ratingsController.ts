@@ -75,8 +75,7 @@ export const getAllRatingsByUsername = async (
             );
 
         } else {
-            const ratings: Rating[] = await ratingsService
-                .getAllRatingsByUsername(username);
+            const ratings: Rating[] = await ratingsService.getAllRatingsByUsername(username);
 
             res.status(HTTP_STATUS.OK).json(
                 successResponse(

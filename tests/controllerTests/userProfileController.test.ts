@@ -119,7 +119,7 @@ describe("Ratings Controller", () => {
 
                 mockReq.params = { username: "TestUsername"};
             
-            (userProfileService.getUserProfileById as jest.Mock).mockReturnValue(mockUserProfile);
+            (userProfileService.getUserProfileByUsername as jest.Mock).mockReturnValue(mockUserProfile);
 
             await userProfileController.getUserProfileByUsername(
                 mockReq as Request,
