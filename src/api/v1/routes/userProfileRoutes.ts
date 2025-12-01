@@ -227,7 +227,7 @@ router.get(
     "/username/:username",
     authenticate,
     isAuthorized({
-        hasRole: ["user", "admin", "moderator"],
+        hasRole: ["users", "admin", "moderator"],
         allowSameUser: true,
     } as AuthorizationOptions),
     validateRequest(userProfileSchemas.getUserProfileByUsername),
