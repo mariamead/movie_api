@@ -90,17 +90,16 @@ describe("POST /api/v1/watchlists - Authentication and Authorization Integration
             id: "post123",
             username: "testUsername",
             title: "Test Post",
-            status: "Watching",
+            status: "watching",
         });
         // Act
         const response: Response = await request(app)
             .post("/api/v1/watchlists")
             .set("Authorization", "Bearer valid-admin-token")
             .send({
-                id: "post123",
                 username: "testUsername",
                 title: "Test Post",
-                status: "Watching", 
+                status: "watching", 
             });
 
         // Assert

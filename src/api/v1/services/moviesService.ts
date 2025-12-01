@@ -26,7 +26,8 @@ export const getAllMovies = async (): Promise<Movie[]> => {
             const data: DocumentData = doc.data();
             return {
                 id: doc.id,
-                ...data
+                ...data,
+                createdAt: data.createdAt?.toDate() ?? null,
             } as Movie;
         });
 
@@ -50,9 +51,14 @@ export const getMovieById = async (id: string): Promise<Movie> => {
     }
 
     const data: DocumentData | undefined = doc.data();
+     if (!data) {
+        throw new Error(`Movie data for ID ${id} is undefined`);
+    }
+    
     const movie: Movie = {
         id: doc.id,
         ...data,
+        createdAt: data.createdAt?.toDate() ?? null,
     } as Movie;
 
     return structuredClone(movie);

@@ -12,7 +12,7 @@ const router: Router = express.Router();
  * @openapi
  * /api/v1/movies:
  *   get:
- *     summary: Get all movies
+ *     summary: Retrieve all movies
  *     tags: [Movies]
  *     responses:
  *       200:
@@ -25,23 +25,10 @@ const router: Router = express.Router();
  *                 data:
  *                   type: array
  *                   items:
- *                     type: object
- *                     properties:
- *                       id:
- *                         type: string
- *                       title:
- *                         type: string
- *                       description:
- *                         type: string
- *                       genre:
- *                         type: string
- *                       createdAt:
- *                         type: string
- *                       updatedAt:
- *                         type: string
+ *                     $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movies retrieved successfully
+ *                   example: "Movies retrieved successfully"
  */
 router.get("/", movieController.getAllMovies);
 
@@ -49,7 +36,7 @@ router.get("/", movieController.getAllMovies);
  * @openapi
  * /api/v1/movies/{id}:
  *   get:
- *     summary: Get a single movie by ID
+ *     summary: Retrieve a single movie by its ID
  *     tags: [Movies]
  *     parameters:
  *       - in: path
@@ -57,7 +44,7 @@ router.get("/", movieController.getAllMovies);
  *         required: true
  *         schema:
  *           type: string
- *         description: Movie ID
+ *         description: Unique ID of the movie
  *     responses:
  *       200:
  *         description: Movie retrieved successfully
@@ -67,29 +54,14 @@ router.get("/", movieController.getAllMovies);
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     title:
- *                       type: string
- *                     description:
- *                       type: string
- *                     genre:
- *                       type: string
- *                     createdAt:
- *                       type: string
- *                     updatedAt:
- *                       type: string
+ *                   $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movie retrieved successfully
+ *                   example: "Movie retrieved successfully"
  *       400:
  *         description: Missing movie ID
- *         
  *       404:
  *         description: Movie not found
- * 
  */
 router.get(
     "/:id",
@@ -104,24 +76,18 @@ router.get(
  *   post:
  *     summary: Create a new movie
  *     tags: [Movies]
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             required: [title, description, genre]
- *             properties:
- *               title:
- *                 type: string
- *               description:
- *                 type: string
- *               genre:
- *                 type: string
- *             example:
- *               title: "Inception"
- *               description: "A mind-bending thriller about dreams."
- *               genre: "Sci-Fi"
+ *             $ref: '#/components/schemas/Movie'
+ *           example:
+ *             title: "Inception"
+ *             description: "A mind-bending thriller about dreams."
+ *             genre: "Sci-Fi"
  *     responses:
  *       201:
  *         description: Movie created successfully
@@ -131,26 +97,16 @@ router.get(
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     title:
- *                       type: string
- *                     description:
- *                       type: string
- *                     genre:
- *                       type: string
- *                     createdAt:
- *                       type: string
- *                     updatedAt:
- *                       type: string
+ *                   $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movie created successfully
+ *                   example: "Movie created successfully"
  *       400:
- *         description: Missing required movie fields
- *         
+ *         description: Missing or invalid movie fields
+ *       401:
+ *         description: Unauthorized – missing or invalid token
+ *       403:
+ *         description: Forbidden – insufficient role
  */
 router.post(
     "/",
@@ -166,6 +122,8 @@ router.post(
  *   put:
  *     summary: Update a movie by ID
  *     tags: [Movies]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -199,29 +157,18 @@ router.post(
  *               type: object
  *               properties:
  *                 data:
- *                   type: object
- *                   properties:
- *                     id:
- *                       type: string
- *                     title:
- *                       type: string
- *                     description:
- *                       type: string
- *                     genre:
- *                       type: string
- *                     createdAt:
- *                       type: string
- *                     updatedAt:
- *                       type: string
+ *                   $ref: '#/components/schemas/Movie'
  *                 message:
  *                   type: string
- *                   example: Movie updated successfully
+ *                   example: "Movie updated successfully"
  *       400:
- *         description: Missing required fields or movie ID
- *         
+ *         description: Missing required fields or invalid movie ID
+ *       401:
+ *         description: Unauthorized – missing or invalid token
+ *       403:
+ *         description: Forbidden – insufficient role
  *       404:
  *         description: Movie not found
- *         
  */
 router.put(
     "/:id",
@@ -237,6 +184,8 @@ router.put(
  *   delete:
  *     summary: Delete a movie by ID
  *     tags: [Movies]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -257,13 +206,15 @@ router.put(
  *                   nullable: true
  *                 message:
  *                   type: string
- *                   example: Movie deleted successfully
+ *                   example: "Movie deleted successfully"
  *       400:
- *         description: Missing movie ID
- *      
+ *         description: Missing or invalid movie ID
+ *       401:
+ *         description: Unauthorized – missing or invalid token
+ *       403:
+ *         description: Forbidden – insufficient role
  *       404:
  *         description: Movie not found
- *     
  */
 router.delete(
     "/:id",

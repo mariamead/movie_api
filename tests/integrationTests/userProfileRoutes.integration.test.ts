@@ -89,7 +89,6 @@ describe("POST /api/v1/userProfiles - Authentication and Authorization Integrati
         });
 
         (userProfileService.createUserProfile as jest.Mock).mockResolvedValueOnce({
-            id: "post123",
             uid: "Test UID", 
             username: "testUsername",
             name: "Test name",

@@ -8,6 +8,7 @@ import { RequestSchema } from "../middleware/validate";
  *   schemas:
  *     Movie:
  *       type: object
+ *       description: Movie details
  *       required:
  *         - id
  *         - title
@@ -39,7 +40,74 @@ import { RequestSchema } from "../middleware/validate";
  *           format: date-time
  *           description: When the movie was added
  *           example: 2025-11-17T15:00:00.000Z
+ *
+ *     MovieCreateInput:
+ *       type: object
+ *       description: Fields required to create a new movie
+ *       properties:
+ *         title:
+ *           type: string
+ *           description: Title of the movie
+ *         description:
+ *           type: string
+ *           description: Description of the movie
+ *         genre:
+ *           type: string
+ *           description: Genre of the movie
+ *       required:
+ *         - title
+ *         - description
+ *         - genre
+ *       example:
+ *         title: The Matrix
+ *         description: A computer hacker learns about the true nature of his reality.
+ *         genre: Sci-Fi
+ *
+ *     MovieUpdateInput:
+ *       type: object
+ *       description: Fields that can be updated in a movie
+ *       properties:
+ *         title:
+ *           type: string
+ *         description:
+ *           type: string
+ *         genre:
+ *           type: string
+ *       example:
+ *         title: The Matrix Reloaded
+ *         description: The saga continues...
+ *         genre: Sci-Fi
+ *
+ *     MovieResponse:
+ *       type: object
+ *       description: Response wrapper for a single movie
+ *       properties:
+ *         data:
+ *           $ref: '#/components/schemas/Movie'
+ *         message:
+ *           type: string
+ *           example: Movie retrieved successfully
+ *
+ *     MovieArrayResponse:
+ *       type: object
+ *       description: Response wrapper for multiple movies
+ *       properties:
+ *         data:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Movie'
+ *         message:
+ *           type: string
+ *           example: Movies retrieved successfully
+ *
+ *     SuccessResponse:
+ *       type: object
+ *       properties:
+ *         message:
+ *           type: string
+ *           example: Operation successful
  */
+
 
 export const movieSchema: Record<string, RequestSchema> = {
     // POST /api/v1/movies - create new Movie

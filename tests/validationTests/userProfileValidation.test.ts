@@ -29,6 +29,7 @@ describe("Validation Middleware", () => {
             name: "Test name",
             email: "test@email.com",
         };
+        mockRes.locals = { uid: "Firebase id" };
         const middleware: MiddlewareFunction = validateRequest(
             userProfileSchemas.create
         );
@@ -48,6 +49,8 @@ describe("Validation Middleware", () => {
             name: "Test name",
             email: "test@email.com",  
         };
+        mockRes.locals = { uid: "Firebase id" };
+
         const middleware: MiddlewareFunction = validateRequest(
             userProfileSchemas.create
         );
@@ -69,6 +72,8 @@ describe("Validation Middleware", () => {
             name: "Test Name",
             email: "test@email.com",
         };
+        mockRes.locals = { uid: "Firebase id" };
+
         const middleware: MiddlewareFunction = validateRequest(
             userProfileSchemas.create
         );
@@ -88,6 +93,8 @@ describe("Validation Middleware", () => {
             name: "Test Name",
             email: "invalid-email",
         };
+        mockRes.locals = { uid: "Firebase id" };
+        
         const middleware: MiddlewareFunction = validateRequest(
             userProfileSchemas.create
         );
