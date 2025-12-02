@@ -21,7 +21,6 @@ describe("Movies Service", () => {
             description: "Test description",
             genre: "Test genre",
             rating: 3,
-            createdAt: new Date(),
         };
 
         (firestoreRepository.getDocumentById as jest.Mock).mockResolvedValue({
@@ -43,7 +42,6 @@ describe("Movies Service", () => {
             description: mockMovieData.description,
             genre: mockMovieData.genre,
             rating: mockMovieData.rating,
-            createdAt: mockMovieData.createdAt,
         }));
     });
 

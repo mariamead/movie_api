@@ -9,7 +9,7 @@ jest.mock("../../config/firebaseConfig", () => ({
 }));
 jest.mock("../../src/api/v1/repositories/firestoreRepository");
 
-describe("UserPRofile Service", () => {
+describe("UserProfile Service", () => {
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -49,32 +49,37 @@ describe("UserPRofile Service", () => {
 
     it("should get a UserProfile by username successfully", async () => {
         //arrange
-        const mockDocumentUsername: string = "testUsername";
+        const mockUsername: string = "testUsername";
         const mockUserProfileData: UserProfile = {
             id: "Test Id",
             uid: "Test userProfile UID",
-            username: mockDocumentUsername,
+            username: mockUsername,
             name: "Test name",
-            email: "Test email",
+            email: "Test@email.com",
         };
 
-        (firestoreRepository.getDocumentById as jest.Mock).mockResolvedValue({
-            id: mockDocumentUsername,
-            data: () => mockUserProfileData
+        (firestoreRepository.getDocumentsByFieldValues as jest.Mock).mockResolvedValue({
+            empty: false,
+            docs: [
+                {
+                    id: "Test Id",
+                    data: () => mockUserProfileData,
+                }
+            ]
         });
 
         //Act
-        const result: UserProfile = await userProfileService.getUserProfileByUsername(mockDocumentUsername);
+        const result: UserProfile = await userProfileService.getUserProfileByUsername(mockUsername);
 
         // Assert
-        expect(firestoreRepository.getDocumentById).toHaveBeenCalledWith(
+        expect(firestoreRepository.getDocumentsByFieldValues).toHaveBeenCalledWith(
             "userProfile",
-            mockDocumentUsername
+            [{ fieldName: "username", fieldValue: mockUsername }]
         );
         expect(result).toEqual(expect.objectContaining({
             id: mockUserProfileData.id,
             uid: mockUserProfileData.uid,
-            username: mockDocumentUsername,
+            username: mockUsername,
             name: mockUserProfileData.name,
             email: mockUserProfileData.email,
         }));

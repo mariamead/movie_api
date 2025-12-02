@@ -73,10 +73,10 @@ export const getRatingById = async (id: string): Promise<Rating> => {
  * @throws - Error if no rating found by username
  */
 export const getAllRatingsByUsername = async (username: string): Promise<Rating[]> => {
-    const snapshot: QuerySnapshot = await getDocumentsByFieldValues(COLLECTION,
+    const snapshot: QuerySnapshot<DocumentData> = await getDocumentsByFieldValues(COLLECTION,
             [{ fieldName: "username", fieldValue: username }]
         );
-        if(!snapshot || snapshot.docs.length === 0) {
+        if(snapshot.empty) {
             throw new Error(`Ratings with username ${username} not found`);
         }
         const ratings: Rating[] = snapshot.docs.map((doc) => {
@@ -88,9 +88,7 @@ export const getAllRatingsByUsername = async (username: string): Promise<Rating[
                     updatedAt: data.updatedAt?.toDate() ?? null,
                 } as Rating;
             });        
-    if(!ratings || ratings.length ===0) {
-        throw new Error(`Ratings with Username ${username} was not found`);
-    }
+    
 
     return structuredClone(ratings);
 };
