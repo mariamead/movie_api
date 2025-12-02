@@ -1,12 +1,13 @@
 /**
  * The rating values that are valid for a 
- * rating 1-5 option
+ * rating 0-5 option
  */
 export type RatingValue =
-| 1 | 1.5
-| 2 | 2.5
-| 3 | 3.5
-| 4 | 4.5
+|0 | 0.5 
+| 1 | 1.5 
+| 2 | 2.5 
+| 3 | 3.5 
+| 4 | 4.5 
 | 5;
 
 /**

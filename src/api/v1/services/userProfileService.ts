@@ -2,6 +2,7 @@ import {
     QuerySnapshot,
     DocumentData,
     DocumentSnapshot,
+    QueryDocumentSnapshot,
 } from "firebase-admin/firestore";
 import { UserProfile } from "../models/userProfileModel";
 import {
@@ -10,7 +11,9 @@ import {
     getDocumentById,
     updateDocument,
     deleteDocument,
+    getDocumentsByFieldValues,
 } from "../repositories/firestoreRepository";
+import userProfileEvent from "../emitters/userProfileEvents";
 
 
 const COLLECTION: string = "userProfile";
@@ -66,12 +69,45 @@ export const getUserProfileById = async (id: string): Promise<UserProfile> => {
 };
 
 /**
+ * Retrieves a single user profile by username from database
+ * @param id - The username of the User Profile to retrieve
+ * @returns -The user profile found
+ * @throws - Error if user profile with given username is not found
+ */
+export const getUserProfileByUsername = async (username: string): Promise<UserProfile> => {
+    
+    const snapshot: QuerySnapshot<DocumentData> = await getDocumentsByFieldValues(
+        COLLECTION, 
+        [{fieldName: "username", fieldValue: username }],
+    );
+    if (snapshot.empty) {
+        throw new Error(`UserProfile with ${username} not found`);
+    }
+    const doc: QueryDocumentSnapshot<DocumentData> = snapshot.docs[0]
+    const data = doc.data();
+    if (!data) {
+        throw new Error(`UserProfile with ID: ${username} not found`);
+    }
+
+    const  userProfile: UserProfile = {
+        id: doc.id,
+        ...data,
+        createdAt: data.createdAt?.toDate() ?? null,
+        updatedAt: data.updatedAt?.toDate() ?? null,
+    } as UserProfile;
+
+    return structuredClone(userProfile);
+    
+};
+
+/**
  * Creates a userProfile in the database
  * @param userProfileData - The data for the new user profile
  * (username, name, email)
  * @returns - The created user profile with generated ID
  */
 export const createUserProfile = async (userProfileData: {
+    uid: string,
     username: string,
     name: string,
     email: string,
@@ -89,10 +125,14 @@ export const createUserProfile = async (userProfileData: {
         newUserProfile
     );
 
-    return structuredClone({
+    const createdUserProfile: UserProfile = {
             id: userProfileId,
             ...newUserProfile
-        } as UserProfile);
+        } as UserProfile;
+
+    userProfileEvent.emit("newUserProfile", createdUserProfile);
+
+    return structuredClone(createdUserProfile);
 
 };
 
@@ -123,6 +163,9 @@ export const updateUserProfile = async (
         updateUserProfile.email = userProfileData.email;
 
     await updateDocument<UserProfile>(COLLECTION, id, updateUserProfile);
+
+    userProfileEvent.emit("updatedUserProfile", updateUserProfile);
+    
     return structuredClone(updateUserProfile);
 };
 

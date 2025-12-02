@@ -10,7 +10,9 @@ import {
     getDocumentById,
     updateDocument,
     deleteDocument,
+    getDocumentsByFieldValues,
 } from "../repositories/firestoreRepository";
+import watchlistEvent from "../emitters/watchlistEvent";
 
 const COLLECTION: string = "watchlists";
 
@@ -25,6 +27,8 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
         return {
             id: doc.id,
             ...data,
+            createdAt: data.createdAt?.toDate() ?? null,
+            updatedAt: data.updatedAt?.toDate() ?? null
         } as Watchlist;
     });
 
@@ -37,14 +41,23 @@ export const getAllWatchlistItems = async (): Promise<Watchlist[]> => {
  * @returns - All watchlists that are attached to the username
  */
 export const getAllWatchlistByUsername = async (username: string): Promise<Watchlist[]> => {
-    const snapshot: QuerySnapshot = await getDocuments(COLLECTION);
-    const watchlists: Watchlist[] = snapshot.docs
-        .map((doc) => doc.data() as Watchlist)
-        .filter((watchlist) => watchlist.username === username);
-    if(!watchlists || watchlists.length ===0) {
-        throw new Error (`Watchlists with Username ${username} was not found`)
+    const snapshot: QuerySnapshot<DocumentData> = await getDocumentsByFieldValues(COLLECTION,
+        [{ fieldName: "username", fieldValue: username }]
+    );
+    if(snapshot.empty) {
+        throw new Error(`Watchlists with username ${username} not found`);
     }
-        return structuredClone(watchlists)
+    const watchlists: Watchlist[] = snapshot.docs.map((doc) => {
+            const data: DocumentData | undefined = doc.data();
+            return {
+                id: doc.id,
+                ...data,
+                createdAt: data.createdAt?.toDate() ?? null,
+                updatedAt: data.updatedAt?.toDate() ?? null
+            } as Watchlist;
+        });
+        
+        return structuredClone(watchlists);
 };
 
 /**
@@ -70,6 +83,8 @@ export const getWatchlistById = async (id: string): Promise<Watchlist> => {
     const watchlist: Watchlist = {
         id: data.id,
         ...data,
+        createdAt: data.createdAt?.toDate() ?? null,
+        updatedAt: data.updatedAt?.toDate() ?? null,
     } as Watchlist;
 
     return structuredClone(watchlist);
@@ -97,7 +112,10 @@ export const createWatchlist = async (watchlistData: {
         newWatchlist
     );
 
-    return structuredClone({ id: watchlistId, ...newWatchlist} as Watchlist);
+    const createdWatchlist: Watchlist = { id: watchlistId, ...newWatchlist} as Watchlist
+    watchlistEvent.emit("newWatchlist", createdWatchlist);
+
+    return structuredClone(createdWatchlist);
 };
 
 /**
@@ -129,6 +147,8 @@ export const updateWatchlist = async (
     }
 
     await updateDocument<Watchlist>(COLLECTION, id, updateWatchlist);
+    watchlistEvent.emit("updatedWatchlist", updateWatchlist);
+
     return structuredClone(updateWatchlist);
 };
 

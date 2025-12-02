@@ -9,7 +9,7 @@ jest.mock("../../config/firebaseConfig", () => ({
 }));
 jest.mock("../../src/api/v1/repositories/firestoreRepository");
 
-describe("UserPRofile Service", () => {
+describe("UserProfile Service", () => {
     beforeEach(() => {
         jest.clearAllMocks();
     });
@@ -47,7 +47,45 @@ describe("UserPRofile Service", () => {
         }));
     });
 
-    it("should create a UserPRofile successfully", async () => {
+    it("should get a UserProfile by username successfully", async () => {
+        //arrange
+        const mockUsername: string = "testUsername";
+        const mockUserProfileData: UserProfile = {
+            id: "Test Id",
+            uid: "Test userProfile UID",
+            username: mockUsername,
+            name: "Test name",
+            email: "Test@email.com",
+        };
+
+        (firestoreRepository.getDocumentsByFieldValues as jest.Mock).mockResolvedValue({
+            empty: false,
+            docs: [
+                {
+                    id: "Test Id",
+                    data: () => mockUserProfileData,
+                }
+            ]
+        });
+
+        //Act
+        const result: UserProfile = await userProfileService.getUserProfileByUsername(mockUsername);
+
+        // Assert
+        expect(firestoreRepository.getDocumentsByFieldValues).toHaveBeenCalledWith(
+            "userProfile",
+            [{ fieldName: "username", fieldValue: mockUsername }]
+        );
+        expect(result).toEqual(expect.objectContaining({
+            id: mockUserProfileData.id,
+            uid: mockUserProfileData.uid,
+            username: mockUsername,
+            name: mockUserProfileData.name,
+            email: mockUserProfileData.email,
+        }));
+    });
+
+    it("should create a UserProfile successfully", async () => {
         // Arrange
         const mockUserProfileData: {
             uid: string; //Firebase UID

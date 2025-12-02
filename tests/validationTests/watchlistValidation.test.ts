@@ -47,7 +47,7 @@ describe("Validation Middleware", () => {
         // Arrange
         mockReq.body = {
             username: "",
-            title: "Valid title",
+            title: "Test title",
             status: WatchStatus.Watching,
             rating: 3,
             
@@ -64,6 +64,60 @@ describe("Validation Middleware", () => {
         expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
         expect(mockRes.json).toHaveBeenCalledWith({
             error: "Validation error: Body: Username cannot be empty",
+        });
+    });
+
+    it("should fail validation when username in params is invalid", () => {
+        mockReq.params = { username: "abc" }; // too short
+        const middleware: MiddlewareFunction = validateRequest(
+            watchlistSchemas.getAllWatchlistByUsername
+        );
+
+        middleware(mockReq as Request, mockRes as Response, mockNext);
+
+        expect(mockNext).not.toHaveBeenCalled();
+        expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
+        expect(mockRes.json).toHaveBeenCalledWith({
+            error: "Validation error: Params: Username should have a minimum length of 5",
+        });
+    });
+
+    it("should fail validation when username is too short", () => {
+        mockReq.body = {
+            username: "abc",
+            title: "Test title",
+            status: WatchStatus.Watching,
+            rating: 3,
+        };
+        const middleware: MiddlewareFunction = validateRequest(
+            watchlistSchemas.create
+        );
+
+        middleware(mockReq as Request, mockRes as Response, mockNext);
+
+        expect(mockNext).not.toHaveBeenCalled();
+        expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
+        expect(mockRes.json).toHaveBeenCalledWith({
+            error: "Validation error: Body: Username should have a minimum length of 5",
+        });
+    });
+
+    it("should fail validation when rating is invalid (less than 0)", () => {
+        mockReq.body = {
+            username: "testUsername",
+            title: "Test title",
+            rating: -1,
+        };
+        const middleware: MiddlewareFunction = validateRequest(
+            watchlistSchemas.create
+        );
+
+        middleware(mockReq as Request, mockRes as Response, mockNext);
+
+        expect(mockNext).not.toHaveBeenCalled();
+        expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
+        expect(mockRes.json).toHaveBeenCalledWith({
+            error: "Validation error: Body: Rating must be one of the allowed values: 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, Body: Rating must be at least 0",
         });
     });
 });

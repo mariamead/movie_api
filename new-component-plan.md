@@ -190,3 +190,71 @@ import"../src/ap1/v1/listener/movieListener";
 ```
 This is a rough idea of how I would integrate this into my application but I may need some more time to see if I can
 refine a better interface for events since I may have different events that are triggered with different messages on other endpoints.
+
+I then added event logging using winston to log events in a file. I already have morgan logging for requests but I needed something
+else to log events as morgan cannot do that. I found information about winston from here: https://www.npmjs.com/package/winston 
+```javascript
+const winston = require('winston');
+
+const logger = winston.createLogger({
+  level: 'info',
+  format: winston.format.json(),
+  defaultMeta: { service: 'user-service' },
+  transports: [
+    //
+    // - Write all logs with importance level of `error` or higher to `error.log`
+    //   (i.e., error, fatal, but not other levels)
+    //
+    new winston.transports.File({ filename: 'error.log', level: 'error' }),
+    //
+    // - Write all logs with importance level of `info` or higher to `combined.log`
+    //   (i.e., fatal, error, warn, and info, but not trace)
+    //
+    new winston.transports.File({ filename: 'combined.log' }),
+  ],
+});
+
+//
+// If we're not in production then log to the `console` with the format:
+// `${info.level}: ${info.message} JSON.stringify({ ...rest }) `
+//
+if (process.env.NODE_ENV !== 'production') {
+  logger.add(new winston.transports.Console({
+    format: winston.format.simple(),
+  }));
+}
+```
+
+- This was the example provided that I then used with TypeScript in my logging middleware file after my morgan logging.
+- I then added this to my listeners to log the events with only the information I chose to log.
+
+```TypeScript
+/**
+ * Handles the "newMovie" event.
+ * 
+ * Triggered when a new movie is successfully created.
+ * Logs movie event using the applications event logger.
+ * 
+ * @param movie - The movie that was created 
+ */
+movieEvent.on("newMovie", (movie: Movie) => {
+  if (!movie.id || !movie.title || !movie.genre) {
+    eventLogger.warn("Incomplete movie create received", { id: movie.id });
+    return;
+  }
+
+  // we could console.log here
+  const eventTime = new Date().toISOString();
+
+  console.log(`New Movie Added: ${movie.title}`);
+
+  //Add logging.
+  eventLogger.info("New Movie added", {
+    movieId: movie.id,
+    title: movie.title,
+    genre: movie.genre,
+    timestamp: eventTime,
+  });
+
+});
+```

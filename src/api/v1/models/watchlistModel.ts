@@ -17,6 +17,6 @@ export interface Watchlist {
     title: string,
     status?: WatchStatus,
     rating?: number,
-    createdAt: Date,
+    createdAt?: Date,
     updatedAt?: Date
 }

@@ -2,6 +2,7 @@ import Joi from "joi";
 import { RequestSchema } from "../middleware/validate";
 
 
+
 /**
  * @openapi
  * components:
@@ -29,7 +30,7 @@ import { RequestSchema } from "../middleware/validate";
  *         email:
  *           type: string
  *           format: email
- *           description: User's email address
+ *           description: User's email address (only .com and .ca allowed)
  *           example: john@example.com
  *         createdAt:
  *           type: string
@@ -79,6 +80,24 @@ export const userProfileSchemas: Record<string, RequestSchema> = {
         }),
     },
 
+
+      // GET get user profile by username
+    getUserProfileByUsername: {
+        params: Joi.object({
+            username: Joi.string()
+                .alphanum()
+                .min(5)
+                .max(26)
+                .required()
+                .messages({
+                    "any.required": "Username is required",
+                    "string.empty": "Username cannot be empty",
+                    "string.min": "Username should have a minimum length of 5",
+                    "string.max": "Username should have a max length of 26",
+            }),
+        }),
+    },
+
     // PUT update user profile
     update: {
         params: Joi.object({
@@ -91,9 +110,11 @@ export const userProfileSchemas: Record<string, RequestSchema> = {
             name: Joi.string().optional().messages({
                 "string.empty": "Name cannot be empty",
             }),
-            email: Joi.string().optional().messages({
-                "string.empty": "Name cannot be empty",
+            email: Joi.string().email({minDomainSegments: 2, tlds: { allow: ['com',"ca"]}}).optional().messages({
+                "string.email": "Email must be a valid .com or .ca address",
+                "string.empty": "Email cannot be empty",
             }),
+
         }),
     },
     // DELETE - delete user profile

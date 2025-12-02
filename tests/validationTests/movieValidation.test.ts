@@ -61,4 +61,31 @@ describe("Validation Middleware", () => {
             error: "Validation error: Body: Title cannot be empty, Body: Genre is required",
         });
     });
+
+    it("should fail validation when ID param is empty", () => {
+        mockReq.params = { id: "" };
+        const middleware: MiddlewareFunction = validateRequest(movieSchema.getMovieById);
+        middleware(mockReq as Request, mockRes as Response, mockNext);
+
+        expect(mockNext).not.toHaveBeenCalled();
+        expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
+        expect(mockRes.json).toHaveBeenCalledWith({
+            error: "Validation error: Params: Movie ID cannot be empty",
+        });
+    });
+
+    it("should pass validation for valid update data", () => {
+        mockReq.params = { id: "Test ID" };
+        mockReq.body = { 
+            title: "Test Title", 
+            description: "Updated description", 
+            genre: "Test genre" };
+
+        const middleware: MiddlewareFunction = validateRequest(movieSchema.update);
+
+        middleware(mockReq as Request, mockRes as Response, mockNext);
+
+        expect(mockNext).toHaveBeenCalled();
+        expect(mockRes.status).not.toHaveBeenCalled();
+    });
 });

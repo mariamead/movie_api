@@ -12,6 +12,7 @@ import {
     deleteDocument,
     getDocumentsByFieldValues,
 } from "../repositories/firestoreRepository";
+import ratingEvent from "../emitters/ratingEvent";
 
 
 const COLLECTION: string = "ratings";
@@ -28,8 +29,8 @@ export const getAllRatings = async (): Promise<Rating[]> => {
             return {
                 id: doc.id,
                 ...data,
-                createdAt: data.createdAt.toDate(),
-                updatedAt: data.updatedAt.toDate(),
+                createdAt: data.createdAt?.toDate() ?? null,
+                updatedAt: data.updatedAt?.toDate() ?? null,
             } as Rating;
         });
 
@@ -66,6 +67,33 @@ export const getRatingById = async (id: string): Promise<Rating> => {
 };
 
 /**
+ * Retrieves ratings by username from the database 
+ * @param username - The username of the rating to retrieve
+ * @returns - The ratings as an array if found in the database
+ * @throws - Error if no rating found by username
+ */
+export const getAllRatingsByUsername = async (username: string): Promise<Rating[]> => {
+    const snapshot: QuerySnapshot<DocumentData> = await getDocumentsByFieldValues(COLLECTION,
+            [{ fieldName: "username", fieldValue: username }]
+        );
+        if(snapshot.empty) {
+            throw new Error(`Ratings with username ${username} not found`);
+        }
+        const ratings: Rating[] = snapshot.docs.map((doc) => {
+                const data: DocumentData | undefined = doc.data();
+                return {
+                    id: doc.id,
+                    ...data,
+                    createdAt: data.createdAt?.toDate() ?? null,
+                    updatedAt: data.updatedAt?.toDate() ?? null,
+                } as Rating;
+            });        
+    
+
+    return structuredClone(ratings);
+};
+
+/**
  * Creates a new rating
  * @param ratingData - The data for the new rating (movieId, username, rating)
  * optional comment
@@ -84,8 +112,11 @@ export const createRating = async (ratingData: {
     };
 
     const ratingId : string = await createDocument<Rating>(COLLECTION, newRating);
+    const createdRating: Rating = { id: ratingId, ...newRating} as Rating;
 
-    return structuredClone({ id: ratingId, ...newRating} as Rating);
+    ratingEvent.emit("newRating", createdRating);
+
+    return structuredClone(createdRating);
 };
 
 /**
@@ -115,6 +146,8 @@ export const updateRating = async (
         updateRating.comment = ratingData.comment;
 
     await updateDocument<Rating>(COLLECTION, id, updateRating);
+
+    ratingEvent.emit("updatedRating", updateRating);
 
     return structuredClone(updateRating);
 };

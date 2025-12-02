@@ -83,7 +83,7 @@ describe("Ratings Controller", () => {
                 data: mockUserProfile,
             }));
         });
-
+    
         it("should return 400 when ID is missing", async () => {
             mockReq.params = {};
 
@@ -106,6 +106,56 @@ describe("Ratings Controller", () => {
 
     });
 
+    describe("getUserProfileByUsername", () => {
+        it("should handle successful operation", async () => {
+            const mockUserProfile: UserProfile = { 
+                    id: "Test id",
+                    uid: "Firebase id",
+                    username: "test username",
+                    name: "Test name",
+                    email: "Test email",
+                    createdAt: new Date(),
+                };
+
+                mockReq.params = { username: "TestUsername"};
+            
+            (userProfileService.getUserProfileByUsername as jest.Mock).mockReturnValue(mockUserProfile);
+
+            await userProfileController.getUserProfileByUsername(
+                mockReq as Request,
+                mockRes as Response,
+                mockNext
+            );
+
+            expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.OK);
+            expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({
+                status: "success",
+                message: "User profile successfully retrieved",
+                data: mockUserProfile,
+            }));
+        });
+
+        it("should return 400 when ID is missing", async () => {
+            mockReq.params = {};
+
+            await userProfileController.getUserProfileByUsername(
+                mockReq as Request,
+                mockRes as Response,
+                mockNext
+            );
+
+            expect(mockRes.status).toHaveBeenCalledWith(HTTP_STATUS.BAD_REQUEST);
+            expect(mockRes.json).toHaveBeenCalledWith(expect.objectContaining({
+                status: "error",
+                error: expect.objectContaining({
+                    message: "Missing user profile username",
+                    code: undefined
+                }),
+                timestamp: expect.any(String),
+            }));
+        });
+    });
+
     describe("createUserProfile", () => {
         it("should handle successful creation", async () => {
             const mockBody = {
@@ -116,14 +166,16 @@ describe("Ratings Controller", () => {
 
             const mockUserProfile: UserProfile = {
                 id: "Test id",
-                    uid: "Firebase id",
-                    username: "test username",
-                    name: "Test name",
-                    email: "Test email",
-                    createdAt: new Date(),
+                uid: "Firebase id",
+                username: "test username",
+                name: "Test name",
+                email: "Test email",
+                createdAt: new Date(),
             };
 
             mockReq.body = mockBody;
+            mockRes.locals = { uid: "Firebase id" };
+            
             (userProfileService.createUserProfile as jest.Mock).mockReturnValue(mockUserProfile);
 
             await userProfileController.createUserProfile(

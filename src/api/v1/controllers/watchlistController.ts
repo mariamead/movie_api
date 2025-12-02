@@ -45,12 +45,11 @@ export const getAllWatchlistByUsername = async (
 
         if(!username) {
             res.status(HTTP_STATUS.BAD_REQUEST).json(
-                errorResponse("Missing user ID")
+                errorResponse("Missing username")
             );
 
         } else {
-            const watchlists: Watchlist[] = await watchlistService
-                .getAllWatchlistByUsername(username);
+            const watchlists: Watchlist[] = await watchlistService.getAllWatchlistByUsername(username);
 
             res.status(HTTP_STATUS.OK).json(
                 successResponse(

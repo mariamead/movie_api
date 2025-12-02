@@ -14,7 +14,6 @@ import { RequestSchema } from "../middleware/validate";
  *         - watched
  *         - dropped
  *
- *
  *     Watchlist:
  *       type: object
  *       description: A movie watchlist item belonging to a specific user
@@ -32,9 +31,9 @@ import { RequestSchema } from "../middleware/validate";
  *           $ref: '#/components/schemas/WatchStatus'
  *         rating:
  *           type: number
- *           description: Optional user rating (0–10)
+ *           description: Optional user rating (0–5)
  *           minimum: 0
- *           maximum: 10
+ *           maximum: 5
  *         createdAt:
  *           type: string
  *           format: date-time
@@ -50,34 +49,36 @@ import { RequestSchema } from "../middleware/validate";
  *         - title
  *         - createdAt
  *
- *
  *     WatchlistCreateInput:
  *       type: object
- *       description: Fields required when creating a new watchlist entry
+ *       description: Fields used when creating a new watchlist entry
  *       properties:
  *         username:
  *           type: string
+ *           description: Username of the watchlist owner
  *         title:
  *           type: string
+ *           description: Title of the movie or content
  *         status:
  *           $ref: '#/components/schemas/WatchStatus'
+ *           description: Optional status of the watchlist item
  *         rating:
  *           type: number
  *           minimum: 0
- *           maximum: 10
+ *           maximum: 5
+ *           description: Optional rating of the movie
  *       required:
  *         - username
  *         - title
  *       example:
- *         username: john doe
+ *         username: johndoe
  *         title: "Inception"
  *         status: watching
- *         rating: 8
- *
+ *         rating: 4
  *
  *     WatchlistUpdateInput:
  *       type: object
- *       description: Fields available when updating a watchlist entry
+ *       description: Fields that can be updated in a watchlist entry
  *       properties:
  *         status:
  *           $ref: '#/components/schemas/WatchStatus'
@@ -87,8 +88,7 @@ import { RequestSchema } from "../middleware/validate";
  *           maximum: 5
  *       example:
  *         status: watched
- *         rating: 9
- *
+ *         rating: 3
  *
  *     WatchlistResponse:
  *       type: object
@@ -99,7 +99,6 @@ import { RequestSchema } from "../middleware/validate";
  *         message:
  *           type: string
  *           example: Watchlist retrieved successfully
- *
  *
  *     WatchlistArrayResponse:
  *       type: object
@@ -113,7 +112,6 @@ import { RequestSchema } from "../middleware/validate";
  *           type: string
  *           example: Watchlists retrieved successfully
  *
- *
  *     SuccessResponse:
  *       type: object
  *       properties:
@@ -121,9 +119,6 @@ import { RequestSchema } from "../middleware/validate";
  *           type: string
  *           example: Operation successful
  */
-
-
-
 /**
  * Watchlist schema organized by request type
  */
@@ -146,11 +141,22 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
                 "any.required": "Title is required",
                 "string.empty": "Title cannot be empty",
             }),
-            status: Joi.string().optional().messages({
+            status: Joi.string().valid('watching', 'watched', 'dropped').optional().messages({
+                "any.only": "Status must be one of watching, watched, dropped",
                 "string.empty": "Status cannot be empty",
             }),
-            rating: Joi.number().min(1).max(5).optional().messages({
-                "number.base": "Rating must be a number between 1 and 5",
+            rating: Joi.number()
+                            .precision(1)
+                            .min(0)
+                            .max(5)
+                            .valid(0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
+                            .optional()
+                            .messages({
+                            "number.precision": "Rating must have no more than 1 decimal place",
+                            "number.min": "Rating must be at least 0",
+                            "number.max": "Rating cannot be more than 5",
+                            "any.only": "Rating must be one of the allowed "+
+                                "values: 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5",
             }),
         }),
     },
@@ -192,11 +198,21 @@ export const watchlistSchemas: Record<string, RequestSchema> = {
         }),
 
         body: Joi.object({
-            status: Joi.string().optional().messages({
-                "string.empty": "Status cannot be empty",
+            status: Joi.string().valid('watching', 'watched', 'dropped').optional().messages({
+                'any.only': 'Status must be one of watching, watched, dropped',
             }),
-            rating: Joi.number().min(1).max(5).optional().messages({
-                "number.base": "Rating must be a number between 1 and 5",
+            rating: Joi.number()
+                            .precision(1)
+                            .min(0)
+                            .max(5)
+                            .valid(0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5)
+                            .optional()
+                            .messages({
+                            "number.precision": "Rating must have no more than 1 decimal place",
+                            "number.min": "Rating must be at least 0",
+                            "number.max": "Rating cannot be more than 5",
+                            "any.only": "Rating must be one of the allowed "+
+                                "values: 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5",
             }),
         }),
     },
